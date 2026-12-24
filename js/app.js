@@ -20,17 +20,6 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ----------------------------------------------------------------------
-     THEME TOGGLE (Void Dark default / Orchid Light)
-     ---------------------------------------------------------------------- */
-  const htmlEl = document.documentElement;
-  const themeToggleBtn = document.getElementById('themeToggleBtn');
-  function toggleTheme() {
-    const isLight = htmlEl.classList.toggle('orchid-light');
-    themeToggleBtn.setAttribute('aria-pressed', String(isLight));
-  }
-  themeToggleBtn.addEventListener('click', toggleTheme);
-
-  /* ----------------------------------------------------------------------
      BOOKMARKS
      ---------------------------------------------------------------------- */
   let saved = new Set(JSON.parse(localStorage.getItem('SLAYERed') || '[]'));
@@ -338,6 +327,28 @@ window.addEventListener('DOMContentLoaded', () => {
     root.appendChild(secEl);
   });
 
+  const parallaxBg = document.getElementById('parallaxBg');
+  const reduceParallaxMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let parallaxFrame = 0;
+  function updateParallaxPosition() {
+    if (reduceParallaxMotion || parallaxFrame) return;
+    parallaxFrame = requestAnimationFrame(() => {
+      parallaxFrame = 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollProgress = Math.min(window.scrollY, maxScroll);
+      parallaxBg.style.setProperty('--parallax-offset', `${-scrollProgress * 0.14}px`);
+    });
+  }
+  function updateParallaxBounds() {
+    const maxScroll = reduceParallaxMotion ? 0 : Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    parallaxBg.style.setProperty('--parallax-range', `${maxScroll * 0.14}px`);
+    updateParallaxPosition();
+  }
+  if (!reduceParallaxMotion) window.addEventListener('scroll', updateParallaxPosition, { passive: true });
+  window.addEventListener('resize', updateParallaxBounds);
+  new ResizeObserver(updateParallaxBounds).observe(document.body);
+  updateParallaxBounds();
+
   /* ----------------------------------------------------------------------
      SEARCH, SHORTCUTS (/ or Cmd+K), FILTERS, BOOKMARKS & SCROLL-SPY
      ---------------------------------------------------------------------- */
@@ -412,12 +423,40 @@ window.addEventListener('DOMContentLoaded', () => {
   }, { rootMargin: '-20% 0px -65% 0px' });
   allSecs.forEach(s => spy.observe(s));
 
-  // Mobile Sidebar
+  // Sidebar
   const sb = document.getElementById('sidebar'), sbBk = document.getElementById('sbBackdrop');
-  function setSb(o) { sb.classList.toggle('-translate-x-full', !o); sbBk.classList.toggle('hidden', !o); }
-  document.getElementById('mobMenuBtn').addEventListener('click', () => setSb(true));
-  document.getElementById('closeSbBtn').addEventListener('click', () => setSb(false));
+  const mobMenuBtn = document.getElementById('mobMenuBtn');
+  const closeSbBtn = document.getElementById('closeSbBtn');
+  const desktopMenuBtn = document.getElementById('desktopMenuBtn');
+  const mobileViewport = window.matchMedia('(max-width: 1023px)');
+  function setSb(open) {
+    document.body.classList.toggle('mobile-sidebar-open', open);
+    sb.classList.toggle('-translate-x-full', !open);
+    sbBk.classList.toggle('opacity-0', !open);
+    sbBk.classList.toggle('pointer-events-none', !open);
+    mobMenuBtn.setAttribute('aria-expanded', String(open));
+    closeSbBtn.setAttribute('aria-expanded', String(open));
+  }
+  function setDesktopSb(open) {
+    document.body.classList.toggle('sidebar-collapsed', !open);
+    desktopMenuBtn.setAttribute('aria-expanded', String(open));
+    desktopMenuBtn.setAttribute('aria-label', open ? 'Close sidebar' : 'Open sidebar');
+    desktopMenuBtn.title = open ? 'Close sidebar' : 'Open sidebar';
+  }
+  setSb(false);
+  setDesktopSb(true);
+  mobMenuBtn.addEventListener('click', () => setSb(true));
+  closeSbBtn.addEventListener('click', () => setSb(false));
+  desktopMenuBtn.addEventListener('click', () => setDesktopSb(document.body.classList.contains('sidebar-collapsed')));
   sbBk.addEventListener('click', () => setSb(false));
+  document.getElementById('tocNav').addEventListener('click', e => {
+    if (mobileViewport.matches && e.target.closest('a')) setSb(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (mobileViewport.matches) setSb(false);
+    else if (!document.body.classList.contains('sidebar-collapsed')) setDesktopSb(false);
+  });
 
   /* ----------------------------------------------------------------------
      CODE DRAWER, EASING STUDIO & SHORTLIST MODALS
