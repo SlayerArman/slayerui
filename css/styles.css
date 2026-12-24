@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOCTURNE UI — STRICT 6-SHADE PURPLE PALETTE
+   SLAYER UI — STRICT 6-SHADE PURPLE PALETTE
    #0B0720 | #25134D | #6A2FC8 | #9D71E8 | #D1B8FF | #F2E9FF
    ========================================================================== */
 :root {
@@ -78,17 +78,19 @@ html.orchid-light .theme-icon-sun { opacity: 1; transform: rotate(0) scale(1); }
   .theme-toggle, .theme-icon { transition: none; }
 }
 
-.specimen-card {
+.element-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hair);
   border-radius: 16px;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  transform-origin: center;
+  transition: border-color 0.28s ease, box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.specimen-card:hover {
+.element-card:hover, .element-card:focus-within {
   border-color: var(--border-strong);
-  box-shadow: 0 12px 34px -16px rgba(106, 47, 200, 0.38);
+  box-shadow: 0 20px 44px -20px rgba(106, 47, 200, 0.58), 0 0 0 1px rgba(157, 113, 232, 0.18);
+  transform: translateY(-5px) scale(1.012);
 }
 
 .demo-stage {
@@ -100,6 +102,15 @@ html.orchid-light .theme-icon-sun { opacity: 1; transform: rotate(0) scale(1); }
   position: relative;
   overflow: hidden;
   min-height: 176px;
+  transition: border-color 0.28s ease;
+}
+.element-card:hover .demo-stage, .element-card:focus-within .demo-stage {
+  border-color: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .element-card, .demo-stage { transition: none; }
+  .element-card:hover, .element-card:focus-within { transform: none; }
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -256,6 +267,10 @@ html.orchid-light .t-hol::before { color:#25134D; }
 @keyframes mq-l { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
 .mq-track { display:flex; width:max-content; animation:mq-l 18s linear infinite; }
 .mq-wrap:hover .mq-track { animation-play-state:paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-track { animation: none; }
+}
 
 .st-it { opacity:0; transform:translateY(14px); transition:opacity .42s, transform .48s cubic-bezier(.22,1,.36,1), filter .42s; }
 .st-it.in { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }

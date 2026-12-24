@@ -33,27 +33,27 @@ window.addEventListener('DOMContentLoaded', () => {
   /* ----------------------------------------------------------------------
      BOOKMARKS
      ---------------------------------------------------------------------- */
-  let saved = new Set(JSON.parse(localStorage.getItem('nocturne_saved') || '[]'));
+  let saved = new Set(JSON.parse(localStorage.getItem('SLAYERed') || '[]'));
   function syncSaved() {
-    localStorage.setItem('nocturne_saved', JSON.stringify([...saved]));
+    localStorage.setItem('SLAYER_saved', JSON.stringify([...saved]));
     document.querySelectorAll('.saved-cnt').forEach(el => el.textContent = saved.size);
   }
   syncSaved();
 
   /* ----------------------------------------------------------------------
-     7 SECTIONS & ALL 76 LIVE SPECIMENS
+     7 SECTIONS & ALL 76 LIVE ELEMENTS
      ---------------------------------------------------------------------- */
   const sectionsMeta = [
-    { id:'sec-01', num:'01', title:'Button Hover & Click Micro-Interactions', sub:'15 Specimens' },
-    { id:'sec-02', num:'02', title:'Text Hover & Kinetic Typography', sub:'14 Specimens' },
+    { id:'sec-01', num:'01', title:'Button Hover & Click Micro-Interactions', sub:'15 Elements' },
+    { id:'sec-02', num:'02', title:'Text Hover & Kinetic Typography', sub:'14 Elements' },
     { id:'sec-03', num:'03', title:'Cursor, Pointer & Trackpad Physics', sub:'8 Isolated Trackpads' },
-    { id:'sec-04', num:'04', title:'Cards, Media & Selection Patterns', sub:'12 Specimens' },
-    { id:'sec-05', num:'05', title:'UI/UX Components & Micro-Patterns', sub:'11 Specimens' },
+    { id:'sec-04', num:'04', title:'Cards, Media & Selection Patterns', sub:'12 Elements' },
+    { id:'sec-05', num:'05', title:'UI/UX Components & Micro-Patterns', sub:'11 Elements' },
     { id:'sec-06', num:'06', title:'Visual Design Systems & Layout Architecture', sub:'8 Interactive Labs' },
-    { id:'sec-07', num:'07', title:'Scroll, Page Transitions & Ambient Effects', sub:'8 Specimens' },
+    { id:'sec-07', num:'07', title:'Scroll, Page Transitions & Ambient Effects', sub:'8 Elements' },
   ];
 
-  const specimens = [
+  const elements = [
     // ==================== SECTION 01 (01–15) ====================
     { id:'01', sec:'sec-01', name:'Slide Fill Wipe', badge:'Hover', tags:'hover',
       stage:`<button class="btn-01 px-6 py-2.5 rounded-lg font-medium text-sm">Explore Atlas</button>`,
@@ -103,10 +103,10 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // ==================== SECTION 02 (16–29) ====================
     { id:'16', sec:'sec-02', name:'Double Text Vertical Roll', badge:'Hover', tags:'hover',
-      stage:`<div class="t-roll font-display font-bold text-2xl tracking-tight"><span>NOCTURNE</span><span>NOCTURNE</span></div>`,
+      stage:`<div class="t-roll font-display font-bold text-2xl tracking-tight"><span>SLAYER</span><span>SLAYER</span></div>`,
       code:`.t-roll span:last-child { position:absolute; top:100%; color:#9D71E8; }\n.t-roll:hover span { transform:translateY(-100%); }` },
     { id:'17', sec:'sec-02', name:'Matrix / Decipher Scramble', badge:'Hover', tags:'hover',
-      stage:`<span id="t17" data-v="ORCHID_017" class="font-mono text-xl font-medium text-[#D1B8FF] cursor-pointer tracking-wider">ORCHID_017</span>`,
+      stage:`<span id="t17" data-v="SLAYER_303" class="font-mono text-xl font-medium text-[#D1B8FF] cursor-pointer tracking-wider">ORCHID_604</span>`,
       code:`// Cycle unresolved characters through cipher alphabet on hover` },
     { id:'18', sec:'sec-02', name:'Center-Out Underline', badge:'Hover', tags:'hover',
       stage:`<span class="t-ul font-serif italic text-4xl">Editorial Line</span>`,
@@ -142,7 +142,7 @@ window.addEventListener('DOMContentLoaded', () => {
       stage:`<span class="t-squiggle font-serif italic text-3xl">Sine Underline</span>`,
       code:`.t-squiggle:hover { animation:wave-slide .55s linear infinite; }` },
     { id:'29', sec:'sec-02', name:'Rotating Circular Stamp Text', badge:'Hover', tags:'ambient hover',
-      stage:`<svg class="stamp-rot w-28 h-28" viewBox="0 0 120 120"><defs><path id="cp29" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"/></defs><text fill="#D1B8FF" font-size="10.5" font-family="JetBrains Mono" letter-spacing="2.8"><textPath href="#cp29">NOCTURNE UI • DESIGN ATLAS •</textPath></text><circle cx="60" cy="60" r="6" fill="#6A2FC8"/></svg>`,
+      stage:`<svg class="stamp-rot w-28 h-28" viewBox="0 0 120 120"><defs><path id="cp29" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"/></defs><text fill="#D1B8FF" font-size="10.5" font-family="JetBrains Mono" letter-spacing="2.8"><textPath href="#cp29">SLAYER UI • DESIGN ATLAS •</textPath></text><circle cx="60" cy="60" r="6" fill="#6A2FC8"/></svg>`,
       code:`.stamp-rot { animation:spin-slow 12s linear infinite; }\n.stamp-rot:hover { animation-play-state:paused; transform:scale(1.1); }` },
 
     // ==================== SECTION 03 (30–37) ====================
@@ -188,7 +188,7 @@ window.addEventListener('DOMContentLoaded', () => {
       stage:`<div id="g42" class="grid grid-cols-2 gap-2 w-full max-w-[240px]"><div class="bglow-c h-14"><div class="bglow-in p-2 font-mono text-[10px] text-[#D1B8FF]">A // Grid</div></div><div class="bglow-c h-14"><div class="bglow-in p-2 font-mono text-[10px] text-[#9D71E8]">B // Edge</div></div><div class="bglow-c h-14"><div class="bglow-in p-2 font-mono text-[10px] text-[#9D71E8]">C // Node</div></div><div class="bglow-c h-14"><div class="bglow-in p-2 font-mono text-[10px] text-[#D1B8FF]">D // Core</div></div></div>`,
       code:`card.style.setProperty('--bx', e.clientX - r.left + 'px');` },
     { id:'43', sec:'sec-04', name:'Clip-Path Curtain Reveal', badge:'Hover', tags:'hover',
-      stage:`<div class="curt-b relative w-52 h-28 rounded-xl panel overflow-hidden cursor-pointer flex items-center justify-center"><span class="font-mono text-xs text-[var(--ink-muted)]">Hover to Unveil</span><div class="curt-art absolute inset-0 bg-gradient-to-tr from-[#25134D] via-[#6A2FC8] to-[#D1B8FF] flex items-end p-3"><span class="font-serif italic text-2xl text-[#F2E9FF]">Nocturne</span></div></div>`,
+      stage:`<div class="curt-b relative w-52 h-28 rounded-xl panel overflow-hidden cursor-pointer flex items-center justify-center"><span class="font-mono text-xs text-[var(--ink-muted)]">Hover to Unveil</span><div class="curt-art absolute inset-0 bg-gradient-to-tr from-[#25134D] via-[#6A2FC8] to-[#D1B8FF] flex items-end p-3"><span class="font-serif italic text-2xl text-[#F2E9FF]">SLAYER</span></div></div>`,
       code:`.curt-art { clip-path:inset(100% 0 0 0); transition:clip-path .52s; }\n.curt-b:hover .curt-art { clip-path:inset(0 0 0 0); }` },
     { id:'44', sec:'sec-04', name:'Ken Burns Zoom & Duotone Shift', badge:'Hover', tags:'hover',
       stage:`<div class="kb-b relative w-52 h-28 rounded-xl border border-[var(--border-hair)] overflow-hidden cursor-pointer"><div class="kb-img w-full h-full bg-gradient-to-br from-[#25134D] via-[#6A2FC8] to-[#D1B8FF]"><svg class="w-full h-full" viewBox="0 0 220 120" preserveAspectRatio="none"><circle cx="62" cy="36" r="18" fill="#F2E9FF"/><polygon points="0,120 82,45 162,120" fill="#9D71E8"/><polygon points="95,120 172,35 220,120" fill="#0B0720"/></svg></div></div>`,
@@ -217,7 +217,7 @@ window.addEventListener('DOMContentLoaded', () => {
       stage:`<div class="w-full h-32 flex items-end justify-center pb-4"><div id="dk51" class="flex items-end gap-2.5 px-4 py-2 rounded-2xl panel shadow-lg"><div class="di51 w-10 h-10 rounded-xl bg-[#25134D] border border-[#D1B8FF]/30 text-[#F2E9FF] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">✦</div><div class="di51 w-10 h-10 rounded-xl bg-[#6A2FC8] text-[#F2E9FF] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">⌘</div><div class="di51 w-10 h-10 rounded-xl bg-[#9D71E8] text-[#0B0720] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">◈</div><div class="di51 w-10 h-10 rounded-xl bg-[#D1B8FF] text-[#0B0720] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">⚡</div><div class="di51 w-10 h-10 rounded-xl bg-[#F2E9FF] text-[#0B0720] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">◉</div></div></div>`,
       code:`const scale = dist < 105 ? 1 + 0.6 * Math.cos((dist/105)*(Math.PI/2)) : 1;` },
     { id:'52', sec:'sec-05', name:'Mini Command Palette', badge:'Interactive', tags:'ui click',
-      stage:`<div class="w-full max-w-[240px] rounded-xl panel overflow-hidden"><div class="px-3 py-1.5 border-b border-[var(--border-hair)] flex items-center gap-2"><span class="font-mono text-[10px] text-[#9D71E8]">⌘K</span><input id="cm52" type="text" placeholder="Filter actions..." class="w-full bg-transparent text-xs focus:outline-none"/></div><div class="p-1 text-xs space-y-0.5"><div class="ci52 px-2 py-1 rounded hover:bg-[#6A2FC8]/35 flex justify-between cursor-pointer"><span>New Specimen</span><span class="font-mono text-[10px] text-[var(--ink-muted)]">⌘N</span></div><div class="ci52 px-2 py-1 rounded hover:bg-[#6A2FC8]/35 flex justify-between cursor-pointer"><span>Copy Palette</span><span class="font-mono text-[10px] text-[var(--ink-muted)]">⌘C</span></div><div class="ci52 px-2 py-1 rounded hover:bg-[#6A2FC8]/35 flex justify-between cursor-pointer"><span>Easing Studio</span><span class="font-mono text-[10px] text-[var(--ink-muted)]">⌘E</span></div></div></div>`,
+      stage:`<div class="w-full max-w-[240px] rounded-xl panel overflow-hidden"><div class="px-3 py-1.5 border-b border-[var(--border-hair)] flex items-center gap-2"><span class="font-mono text-[10px] text-[#9D71E8]">⌘K</span><input id="cm52" type="text" placeholder="Filter actions..." class="w-full bg-transparent text-xs focus:outline-none"/></div><div class="p-1 text-xs space-y-0.5"><div class="ci52 px-2 py-1 rounded hover:bg-[#6A2FC8]/35 flex justify-between cursor-pointer"><span>New Element</span><span class="font-mono text-[10px] text-[var(--ink-muted)]">⌘N</span></div><div class="ci52 px-2 py-1 rounded hover:bg-[#6A2FC8]/35 flex justify-between cursor-pointer"><span>Copy Palette</span><span class="font-mono text-[10px] text-[var(--ink-muted)]">⌘C</span></div><div class="ci52 px-2 py-1 rounded hover:bg-[#6A2FC8]/35 flex justify-between cursor-pointer"><span>Easing Studio</span><span class="font-mono text-[10px] text-[var(--ink-muted)]">⌘E</span></div></div></div>`,
       code:`items.forEach(i => i.hidden = !i.textContent.toLowerCase().includes(q));` },
     { id:'53', sec:'sec-05', name:'Floating Label & Focus Beam Input', badge:'Interactive', tags:'ui',
       stage:`<div class="relative w-full max-w-[230px]"><input id="i53" type="text" placeholder=" " class="peer w-full bg-transparent border-b border-[var(--border-strong)] px-1 pt-4 pb-1.5 text-xs focus:outline-none"/><label for="i53" class="absolute left-1 top-3 text-xs text-[var(--ink-muted)] transition-all peer-placeholder-shown:top-3.5 peer-focus:top-0 peer-focus:text-[10px] peer-focus:text-[#9D71E8] peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[10px]">Workspace Name</label><span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-[#6A2FC8] via-[#9D71E8] to-[#F2E9FF] transition-all duration-300 peer-focus:w-full"></span></div>`,
@@ -249,7 +249,7 @@ window.addEventListener('DOMContentLoaded', () => {
       stage:`<div class="grid grid-cols-3 grid-rows-2 gap-1.5 w-full max-w-[240px] h-28"><div class="col-span-2 row-span-1 rounded-lg panel p-2 hover:bg-[#6A2FC8]/35 transition font-mono text-[10px]">Hero Tile</div><div class="col-span-1 row-span-2 rounded-lg bg-[#6A2FC8]/30 border border-[#9D71E8]/40 p-2 hover:scale-[1.03] transition font-mono text-[10px]">Tall</div><div class="rounded-lg panel p-2 hover:bg-[#6A2FC8]/35 transition font-mono text-[10px]">A</div><div class="rounded-lg panel p-2 hover:bg-[#6A2FC8]/35 transition font-mono text-[10px]">B</div></div>`,
       code:`/* CSS Grid asymmetric 3x2 bento with hover scale & glow */` },
     { id:'62', sec:'sec-06', name:'Live Typography & Font Pairing Tester', badge:'Click', tags:'click ui',
-      stage:`<div class="w-full max-w-[245px] space-y-2 text-center"><div id="fp62" class="font-display font-bold text-2xl leading-tight">Nocturne Type</div><div class="flex justify-center gap-1"><button data-f="font-display font-bold" class="fb62 px-2 py-0.5 rounded bg-[#6A2FC8] text-[#F2E9FF] font-mono text-[10px]">Syne</button><button data-f="font-serif italic" class="fb62 px-2 py-0.5 rounded panel font-mono text-[10px]">Serif</button><button data-f="font-sans font-semibold" class="fb62 px-2 py-0.5 rounded panel font-mono text-[10px]">Space</button><button data-f="font-mono" class="fb62 px-2 py-0.5 rounded panel font-mono text-[10px]">Mono</button></div></div>`,
+      stage:`<div class="w-full max-w-[245px] space-y-2 text-center"><div id="fp62" class="font-display font-bold text-2xl leading-tight">SLAYER Type</div><div class="flex justify-center gap-1"><button data-f="font-display font-bold" class="fb62 px-2 py-0.5 rounded bg-[#6A2FC8] text-[#F2E9FF] font-mono text-[10px]">Syne</button><button data-f="font-serif italic" class="fb62 px-2 py-0.5 rounded panel font-mono text-[10px]">Serif</button><button data-f="font-sans font-semibold" class="fb62 px-2 py-0.5 rounded panel font-mono text-[10px]">Space</button><button data-f="font-mono" class="fb62 px-2 py-0.5 rounded panel font-mono text-[10px]">Mono</button></div></div>`,
       code:`preview.className = btn.dataset.f + ' text-2xl';` },
     { id:'63', sec:'sec-06', name:'Interactive 6-Shade Gradient Lab', badge:'Interactive', tags:'click ui',
       stage:`<div class="w-full max-w-[245px] space-y-2"><div id="gr63" class="h-16 rounded-xl border border-[#D1B8FF]/25" style="background:linear-gradient(135deg,#0B0720,#6A2FC8,#D1B8FF)"></div><div class="flex items-center justify-between gap-2"><input id="ang63" type="range" min="0" max="360" value="135" class="flex-1 accent-[#9D71E8]"/><button id="cp63" class="px-2.5 py-1 rounded bg-[#6A2FC8] text-[#F2E9FF] font-mono text-[10px]">Copy CSS</button></div></div>`,
@@ -298,11 +298,11 @@ window.addEventListener('DOMContentLoaded', () => {
   ];
 
   /* ----------------------------------------------------------------------
-     RENDER 7 SECTIONS & 76 SPECIMENS
+     RENDER 7 SECTIONS & 76 ELEMENTS
      ---------------------------------------------------------------------- */
   const root = document.getElementById('catalogRoot');
   sectionsMeta.forEach(sec => {
-    const items = specimens.filter(s => s.sec === sec.id);
+    const items = elements.filter(s => s.sec === sec.id);
     const secEl = document.createElement('section');
     secEl.id = sec.id;
     secEl.className = 'cat-sec scroll-mt-24';
@@ -316,7 +316,7 @@ window.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         ${items.map(s => `
-          <article class="specimen-card ${s.span ? 'md:col-span-2 xl:col-span-3' : ''}" data-id="${s.id}" data-name="${s.name}" data-tags="${s.tags}" data-sec="${s.sec}">
+          <article class="element-card ${s.span ? 'md:col-span-2 xl:col-span-3' : ''}" data-id="${s.id}" data-name="${s.name}" data-tags="${s.tags}" data-sec="${s.sec}">
             <div class="px-4 py-3">
               <h3 class="font-semibold text-[clamp(0.625rem,3.5vw,0.875rem)] whitespace-nowrap">${s.name}</h3>
               <div class="flex items-center justify-between gap-2 mt-2">
@@ -343,7 +343,7 @@ window.addEventListener('DOMContentLoaded', () => {
      ---------------------------------------------------------------------- */
   const searchIn = document.getElementById('searchInput');
   const fPills = document.querySelectorAll('.f-pill');
-  const allCards = document.querySelectorAll('.specimen-card');
+  const allCards = document.querySelectorAll('.element-card');
   const allSecs = document.querySelectorAll('.cat-sec');
   const emptySt = document.getElementById('emptyState');
   const shownMeta = document.getElementById('shownMeta');
@@ -426,8 +426,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const dNum = document.getElementById('drawerNum'), dTit = document.getElementById('drawerTitle'), dCd = document.getElementById('drawerCode');
   document.querySelectorAll('.code-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const s = specimens.find(x => x.id === btn.dataset.id);
-      dNum.textContent = `SPECIMEN #${s.id}`; dTit.textContent = s.name; dCd.textContent = s.code;
+      const s = elements.find(x => x.id === btn.dataset.id);
+      dNum.textContent = `ELEMENT #${s.id}`; dTit.textContent = s.name; dCd.textContent = s.code;
       cBk.classList.remove('hidden');
       requestAnimationFrame(() => { cBk.classList.remove('opacity-0'); cDr.classList.remove('translate-x-full'); });
     });
@@ -474,10 +474,10 @@ window.addEventListener('DOMContentLoaded', () => {
   // Shortlist Modal
   const slModal = document.getElementById('shortlistModal'), slBody = document.getElementById('shortlistBody');
   function openShortlist() {
-    const list = specimens.filter(s => saved.has(s.id));
+    const list = elements.filter(s => saved.has(s.id));
     slBody.innerHTML = list.length
       ? list.map(s => `<div class="flex items-center justify-between p-2.5 rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)]"><div><span class="font-mono text-xs text-[#9D71E8] mr-2">#${s.id}</span><span>${s.name}</span></div><button class="rm-sl font-mono text-[10px] text-[#D1B8FF]" data-id="${s.id}">Remove</button></div>`).join('')
-      : `<p class="text-center text-[var(--ink-muted)] py-8 font-mono text-xs">No bookmarks yet. Click ★ on any specimen.</p>`;
+      : `<p class="text-center text-[var(--ink-muted)] py-8 font-mono text-xs">No bookmarks yet. Click ★ on any element.</p>`;
     slModal.classList.remove('hidden'); slModal.classList.add('flex');
   }
   slBody.addEventListener('click', e => {
@@ -489,12 +489,12 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('closeShortlistBtn').addEventListener('click', () => { slModal.classList.add('hidden'); slModal.classList.remove('flex'); });
   document.getElementById('clearShortlistBtn').addEventListener('click', () => { saved.clear(); syncSaved(); openShortlist(); });
   document.getElementById('copyMdBtn').addEventListener('click', () => {
-    const md = specimens.filter(s => saved.has(s.id)).map(s => `- **#${s.id} ${s.name}** (${s.badge})`).join('\n');
+    const md = elements.filter(s => saved.has(s.id)).map(s => `- **#${s.id} ${s.name}** (${s.badge})`).join('\n');
     if (md) copyText(md, 'Shortlist copied as Markdown!');
   });
 
   /* ----------------------------------------------------------------------
-     INTERACTIVE SPECIMEN CONTROLLERS
+     INTERACTIVE ELEMENT CONTROLLERS
      ---------------------------------------------------------------------- */
   // 06. Magnetic
   const st06=document.getElementById('st06'), b06=document.getElementById('b06'), t06=document.getElementById('t06');
@@ -533,11 +533,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // 24. Letter Wave
   const t24=document.getElementById('t24');
-  'NOCTURNE'.split('').forEach((c,i)=>{ const s=document.createElement('span'); s.textContent=c; s.style.transitionDelay=(i*30)+'ms'; t24.appendChild(s); });
+  'SLAYER'.split('').forEach((c,i)=>{ const s=document.createElement('span'); s.textContent=c; s.style.transitionDelay=(i*30)+'ms'; t24.appendChild(s); });
 
   // 27. Typewriter
   const tw27=document.getElementById('tw27'); let tm27;
-  function run27(){ clearInterval(tm27); const s='nocturne.init({ theme: "void" });'; let i=0; tw27.textContent=''; tm27=setInterval(()=>{ tw27.textContent+=s[i++]; if(i>=s.length) clearInterval(tm27); },52); }
+  function run27(){ clearInterval(tm27); const s='SLAYER.init({ theme: "void" });'; let i=0; tw27.textContent=''; tm27=setInterval(()=>{ tw27.textContent+=s[i++]; if(i>=s.length) clearInterval(tm27); },52); }
   run27(); document.getElementById('b27').addEventListener('click', run27);
 
   // 30. Dot & Ring
