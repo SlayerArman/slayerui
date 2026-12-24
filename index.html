@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCTURNE UI — Web Motion, Effects &amp; Visual Design Atlas</title>
+
+  <!-- Google Fonts: Syne, Instrument Serif, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind.config.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+</head>
+<body>
+
+  <!-- Hidden SVG Filter for Specimen 10 (Liquid Gooey Morph) -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="goo10">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo"/>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- MOBILE HEADER -->
+  <header class="lg:hidden sticky top-0 z-40 panel border-x-0 border-t-0 px-4 py-3 flex items-center justify-between gap-2">
+    <button id="mobMenuBtn" class="p-2 rounded-lg border border-[var(--border-hair)]" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="text-center">
+      <div class="font-display font-bold text-base tracking-tight">NOCTURNE UI</div>
+      <div class="font-mono text-[10px] text-[var(--ink-muted)]">76 LIVE SPECIMENS</div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button id="mobStarBtn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border-hair)] font-mono text-xs">★ <span class="saved-cnt">0</span></button>
+    </div>
+  </header>
+
+  <div id="sbBackdrop" class="fixed inset-0 bg-[#0B0720]/70 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN SHELL -->
+  <div class="max-w-[1660px] mx-auto flex min-h-screen">
+
+    <!-- STICKY LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 lg:z-30 w-[268px] shrink-0 h-screen panel border-y-0 border-l-0 px-4 py-5 flex flex-col overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-300">
+      <!-- Brand -->
+      <div class="flex items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[#F2E9FF] font-display font-extrabold text-sm shadow-lg" style="background:linear-gradient(135deg,#6A2FC8,#9D71E8)">N</div>
+          <div>
+            <div class="font-display font-bold text-sm tracking-wide">NOCTURNE UI</div>
+            <div class="font-mono text-[10px] text-[var(--ink-muted)]">MOTION &amp; DESIGN ATLAS</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="themeToggleBtn" type="button" aria-label="Toggle color theme" aria-pressed="false" title="Toggle color theme" class="theme-toggle relative w-8 h-8 rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)] hover:border-[#9D71E8] text-[var(--ink-primary)] transition">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </button>
+          <button id="closeSbBtn" aria-label="Close menu" class="lg:hidden text-[var(--ink-muted)] p-1">✕</button>
+        </div>
+      </div>
+
+      <!-- Search Input (Shortcut / or Cmd+K) -->
+      <div class="relative mb-4">
+        <svg class="w-3.5 h-3.5 text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Search 76 effects..."
+          class="w-full bg-[var(--bg-stage)] border border-[var(--border-hair)] rounded-lg pl-8 pr-9 py-2 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[#9D71E8] transition" />
+        <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-[var(--ink-muted)] px-1 rounded border border-[var(--border-hair)]">/</kbd>
+      </div>
+
+      <!-- Interaction Filter Pills -->
+      <div class="mb-5">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)] mb-2">Filter</div>
+        <div id="filterBar" class="flex flex-wrap gap-1.5">
+          <button data-f="all" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[#6A2FC8] text-[#F2E9FF]">All</button>
+          <button data-f="hover" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">Hover</button>
+          <button data-f="click" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">Click</button>
+          <button data-f="move" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">Move/Drag</button>
+          <button data-f="scroll" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">Scroll</button>
+          <button data-f="ambient" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">Ambient</button>
+          <button data-f="ui" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">UI/System</button>
+        </div>
+      </div>
+
+      <!-- Scroll-Spy Section Navigation -->
+      <div class="flex-1">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)] mb-2">Sections</div>
+        <nav id="tocNav" class="space-y-1 text-xs">
+          <a href="#sec-01" data-sec="sec-01" class="toc-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-stage)] transition"><span>01 Buttons &amp; Clicks</span><span class="font-mono text-[10px]" data-sc="sec-01">15</span></a>
+          <a href="#sec-02" data-sec="sec-02" class="toc-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-stage)] transition"><span>02 Typography</span><span class="font-mono text-[10px]" data-sc="sec-02">14</span></a>
+          <a href="#sec-03" data-sec="sec-03" class="toc-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-stage)] transition"><span>03 Cursor Physics</span><span class="font-mono text-[10px]" data-sc="sec-03">8</span></a>
+          <a href="#sec-04" data-sec="sec-04" class="toc-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-stage)] transition"><span>04 Cards &amp; Media</span><span class="font-mono text-[10px]" data-sc="sec-04">12</span></a>
+          <a href="#sec-05" data-sec="sec-05" class="toc-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-stage)] transition"><span>05 UI/UX Patterns</span><span class="font-mono text-[10px]" data-sc="sec-05">11</span></a>
+          <a href="#sec-06" data-sec="sec-06" class="toc-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-stage)] transition"><span>06 Design Systems</span><span class="font-mono text-[10px]" data-sc="sec-06">8</span></a>
+          <a href="#sec-07" data-sec="sec-07" class="toc-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-stage)] transition"><span>07 Scroll &amp; Ambient</span><span class="font-mono text-[10px]" data-sc="sec-07">8</span></a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Utility Buttons -->
+      <div class="pt-4 mt-4 border-t border-[var(--border-hair)] space-y-2">
+        <div>
+          <button id="openEasingBtn" class="w-full px-2.5 py-2 rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)] hover:border-[#9D71E8] font-mono text-[11px] transition">
+            ∿ Easing
+          </button>
+        </div>
+        <button id="openShortlistBtn" class="w-full px-3 py-2 rounded-lg bg-[#6A2FC8] hover:bg-[#9D71E8] text-[#F2E9FF] font-mono text-xs font-medium transition flex items-center justify-between">
+          <span>★ Shortlist</span>
+          <span class="saved-cnt px-1.5 py-0.5 rounded bg-[#0B0720]/35 text-[10px]">0</span>
+        </button>
+        <div class="flex items-center justify-between font-mono text-[10px] text-[var(--ink-muted)] pt-1">
+          <span id="shownMeta">76 / 76 shown</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN EDITORIAL GALLERY -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-8">
+
+      <!-- HERO HEADER -->
+      <section class="mb-10 pb-7 border-b border-[var(--border-hair)]">
+        <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-5">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full panel font-mono text-[11px] text-[#D1B8FF] mb-3.5">
+              <span class="w-2 h-2 rounded-full bg-[#9D71E8]"></span>
+              76 LIVE SPECIMENS &middot; MOTION &amp; VISUAL DESIGN ATLAS
+            </div>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.02]" style="color:var(--ink-heading)">
+              NOCTURNE <span class="font-serif italic font-normal text-[#9D71E8]">UI</span>
+            </h1>
+            <p class="text-[var(--ink-muted)] text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
+              Web Motion, Effects &amp; Visual Design Atlas. Explore interactive motion, cursor physics, and design system components.
+            </p>
+          </div>
+          <div class="font-mono text-[11px] text-[var(--ink-muted)] flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg panel">Syne</span>
+            <span class="px-2.5 py-1 rounded-lg panel font-serif italic text-xs">Instrument Serif</span>
+            <span class="px-2.5 py-1 rounded-lg panel">Space Grotesk</span>
+            <span class="px-2.5 py-1 rounded-lg panel">JetBrains Mono</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden py-20 text-center rounded-2xl border border-dashed border-[var(--border-strong)] panel mb-10">
+        <p class="font-display font-bold text-2xl">No specimens match your filter.</p>
+        <p class="text-xs text-[var(--ink-muted)] mt-1">Try clearing your search or switching back to All.</p>
+        <button id="resetFilterBtn" class="mt-4 px-4 py-2 rounded-lg bg-[#6A2FC8] text-[#F2E9FF] font-mono text-xs">Reset Filters</button>
+      </div>
+
+      <!-- 7-SECTION CATALOG ROOT -->
+      <div id="catalogRoot" class="space-y-16"></div>
+
+      <footer class="mt-20 pt-6 border-t border-[var(--border-hair)] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[var(--ink-muted)]">
+        <span>NOCTURNE UI // WEB MOTION &amp; VISUAL DESIGN ATLAS</span>
+        <span>76 LIVE SPECIMENS &middot; MOTION &amp; VISUAL DESIGN ATLAS</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OVER CODE INSPECTOR DRAWER
+       ======================================================================== -->
+  <div id="codeBackdrop" class="fixed inset-0 bg-[#0B0720]/70 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="codeDrawer" class="fixed top-0 right-0 h-full w-full max-w-xl bg-[#160C33] text-[#F2E9FF] border-l border-[var(--border-strong)] z-50 translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+    <div class="px-5 py-4 border-b border-[var(--border-hair)] flex items-center justify-between">
+      <div>
+        <div id="drawerNum" class="font-mono text-[11px] text-[#9D71E8]">SPECIMEN #01</div>
+        <h3 id="drawerTitle" class="font-display font-bold text-xl leading-tight">Effect Name</h3>
+      </div>
+      <button id="closeCodeBtn" class="w-8 h-8 rounded-lg bg-[#25134D] border border-[var(--border-hair)] text-[#D1B8FF] hover:text-[#F2E9FF] flex items-center justify-center">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-5">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="font-mono text-[11px] text-[#D1B8FF] uppercase">HTML / CSS / JS Snippet</span>
+        <button id="copySnippetBtn" class="px-3.5 py-1.5 rounded-lg bg-[#6A2FC8] hover:bg-[#9D71E8] text-[#F2E9FF] font-mono text-xs font-medium transition">Copy Snippet</button>
+      </div>
+      <pre class="bg-[#0B0720] text-[#F2E9FF] border border-[var(--border-hair)] rounded-xl p-4 overflow-x-auto text-xs font-mono leading-relaxed"><code id="drawerCode"></code></pre>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       EASING CURVE STUDIO MODAL
+       ======================================================================== -->
+  <div id="easingModal" class="fixed inset-0 bg-[#0B0720]/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg panel rounded-2xl shadow-2xl overflow-hidden" style="background:var(--bg-surface-solid)">
+      <div class="px-5 py-4 border-b border-[var(--border-hair)] flex items-center justify-between">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#9D71E8]">Motion Physics</div>
+          <h3 class="font-display font-bold text-xl">Easing Curve Studio</h3>
+        </div>
+        <button id="closeEasingBtn" class="w-8 h-8 rounded-lg bg-[var(--bg-stage)] text-[var(--ink-muted)]">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="easePresets" class="flex flex-wrap gap-1.5"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div class="bg-[var(--bg-stage)] border border-[var(--border-hair)] rounded-xl p-3 flex items-center justify-center">
+            <svg width="160" height="140" viewBox="0 0 160 140">
+              <line x1="20" y1="120" x2="140" y2="120" stroke="rgba(209,184,255,0.25)" stroke-width="1"/>
+              <line x1="20" y1="20" x2="20" y2="120" stroke="rgba(209,184,255,0.25)" stroke-width="1"/>
+              <line x1="20" y1="120" x2="140" y2="20" stroke="rgba(209,184,255,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+              <path id="easePath" d="M20,120 C46,20 63,20 140,20" fill="none" stroke="#9D71E8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <div class="font-mono text-[10px] text-[var(--ink-muted)] mb-1">Linear</div>
+              <div class="h-7 rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)] flex items-center px-2">
+                <div id="raceStd" class="w-4 h-4 rounded-full bg-[#D1B8FF]/60"></div>
+              </div>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] text-[#9D71E8] mb-1">Selected Curve</div>
+              <div class="h-7 rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)] flex items-center px-2">
+                <div id="raceSel" class="w-4 h-4 rounded-full bg-[#6A2FC8] shadow-[0_0_12px_#9D71E8]"></div>
+              </div>
+            </div>
+            <button id="runRaceBtn" class="w-full py-2 rounded-lg bg-[#6A2FC8] hover:bg-[#9D71E8] text-[#F2E9FF] font-mono text-xs font-medium transition">▶ Race Dots</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)]">
+          <code id="easeCssOut" class="font-mono text-xs truncate">cubic-bezier(0.22, 1, 0.36, 1)</code>
+          <button id="copyEaseBtn" class="px-2.5 py-1 rounded bg-[#6A2FC8] text-[#F2E9FF] font-mono text-[11px]">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SHORTLIST BOOKMARKS MODAL
+       ======================================================================== -->
+  <div id="shortlistModal" class="fixed inset-0 bg-[#0B0720]/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg panel rounded-2xl shadow-2xl overflow-hidden" style="background:var(--bg-surface-solid)">
+      <div class="px-5 py-4 border-b border-[var(--border-hair)] flex items-center justify-between">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#9D71E8]">Saved Workbook</div>
+          <h3 class="font-display font-bold text-xl">★ Shortlist Bookmarks</h3>
+        </div>
+        <button id="closeShortlistBtn" class="w-8 h-8 rounded-lg bg-[var(--bg-stage)] text-[var(--ink-muted)]">✕</button>
+      </div>
+      <div id="shortlistBody" class="p-5 max-h-80 overflow-y-auto space-y-2 text-sm"></div>
+      <div class="px-5 py-3.5 border-t border-[var(--border-hair)] bg-[var(--bg-stage)] flex items-center justify-between">
+        <button id="clearShortlistBtn" class="font-mono text-xs text-[#D1B8FF] hover:text-[#F2E9FF]">Clear All</button>
+        <button id="copyMdBtn" class="px-4 py-1.5 rounded-lg bg-[#6A2FC8] hover:bg-[#9D71E8] text-[#F2E9FF] font-mono text-xs font-medium">Copy Markdown</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL TOASTS -->
+  <div id="globalToasts" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================================
+       CORE JAVASCRIPT: 76 LIVE SPECIMENS & CONTROLLERS
+       ======================================================================== -->
+  <script src="js/app.js"></script>
+</body>
+</html>
