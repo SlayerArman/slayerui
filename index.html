@@ -32,6 +32,7 @@
     </defs>
   </svg>
   <div id="parallaxBg" aria-hidden="true"></div>
+  <div id="ambientShapes" aria-hidden="true"></div>
 
   <!-- MOBILE HEADER -->
   <header class="lg:hidden sticky top-0 z-40 panel border-x-0 border-t-0 px-4 py-3 flex items-center justify-between gap-2">
@@ -81,7 +82,7 @@
       <!-- Search Input (Shortcut / or Cmd+K) -->
       <div class="relative mb-4">
         <svg class="w-3.5 h-3.5 text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="searchInput" type="text" placeholder="Search 76 effects..."
+        <input id="searchInput" type="text" placeholder="Search by name, animation, or keyword..."
           class="w-full bg-[var(--bg-stage)] border border-[var(--border-hair)] rounded-lg pl-8 pr-9 py-2 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[#9D71E8] transition" />
         <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-[var(--ink-muted)] px-1 rounded border border-[var(--border-hair)]">/</kbd>
       </div>
@@ -97,6 +98,7 @@
           <button data-f="scroll" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">Scroll</button>
           <button data-f="ambient" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">Ambient</button>
           <button data-f="ui" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">UI/System</button>
+          <button data-f="bento" class="f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]">Bento</button>
         </div>
       </div>
 
@@ -139,52 +141,50 @@
         <svg class="hero-blob" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="heroBlobGlass" x1="120" y1="70" x2="520" y2="570" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#6A2FC8" />
-              <stop offset=".2" stop-color="#25134D" />
-              <stop offset=".42" stop-color="#0B0720" />
-              <stop offset=".62" stop-color="#25134D" />
-              <stop offset=".82" stop-color="#6A2FC8" />
-              <stop offset="1" stop-color="#160C33" />
+              <stop stop-color="#080512" />
+              <stop offset=".22" stop-color="#05030D" />
+              <stop offset=".48" stop-color="#020106" />
+              <stop offset=".7" stop-color="#080512" />
+              <stop offset=".88" stop-color="#0B0720" />
+              <stop offset="1" stop-color="#03020A" />
             </linearGradient>
             <linearGradient id="heroBlobMetal" x1="80" y1="130" x2="560" y2="500" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#0B0720" stop-opacity=".12" />
-              <stop offset=".24" stop-color="#D1B8FF" stop-opacity=".24" />
-              <stop offset=".34" stop-color="#FFFFFF" stop-opacity=".82" />
-              <stop offset=".4" stop-color="#9D71E8" stop-opacity=".28" />
-              <stop offset=".63" stop-color="#25134D" stop-opacity=".62" />
-              <stop offset=".73" stop-color="#F2E9FF" stop-opacity=".66" />
-              <stop offset=".8" stop-color="#6A2FC8" stop-opacity=".2" />
-              <stop offset="1" stop-color="#0B0720" stop-opacity=".2" />
+              <stop stop-color="#020106" stop-opacity=".5" />
+              <stop offset=".26" stop-color="#25134D" stop-opacity=".3" />
+              <stop offset=".33" stop-color="#D1B8FF" stop-opacity=".1" />
+              <stop offset=".36" stop-color="#FFFFFF" stop-opacity=".32" />
+              <stop offset=".4" stop-color="#6A2FC8" stop-opacity=".1" />
+              <stop offset=".62" stop-color="#020106" stop-opacity=".64" />
+              <stop offset=".74" stop-color="#D1B8FF" stop-opacity=".08" />
+              <stop offset=".77" stop-color="#FFFFFF" stop-opacity=".24" />
+              <stop offset=".82" stop-color="#0B0720" stop-opacity=".52" />
+              <stop offset="1" stop-color="#020106" stop-opacity=".62" />
+            </linearGradient>
+            <radialGradient id="heroBlobVolume" cx="320" cy="320" r="300" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#25134D" stop-opacity=".12" />
+              <stop offset=".58" stop-color="#0B0720" stop-opacity=".24" />
+              <stop offset="1" stop-color="#020106" stop-opacity=".96" />
             </linearGradient>
             <radialGradient id="heroBlobSheen" cx="0" cy="0" r="1" gradientTransform="matrix(145 0 0 46 320 145)" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#FFFFFF" stop-opacity=".96" />
-              <stop offset=".44" stop-color="#F2E9FF" stop-opacity=".52" />
+              <stop stop-color="#FFFFFF" stop-opacity=".64" />
+              <stop offset=".44" stop-color="#F2E9FF" stop-opacity=".24" />
               <stop offset="1" stop-color="#D1B8FF" stop-opacity="0" />
             </radialGradient>
             <pattern id="heroBlobTexture" width="640" height="640" patternUnits="userSpaceOnUse">
-              <image href="assets/bg.webp" width="640" height="640" preserveAspectRatio="xMidYMid slice" />
+              <image href="assets/blob%20texture.webp" width="640" height="640" preserveAspectRatio="xMidYMid slice" opacity=".24" />
+              <rect width="640" height="640" fill="#020106" opacity=".5" />
+              <rect width="640" height="640" fill="url(#heroBlobVolume)" opacity=".82" />
+              <rect width="640" height="640" fill="url(#heroBlobMetal)" opacity=".38" />
+              <ellipse cx="320" cy="145" rx="145" ry="46" fill="url(#heroBlobSheen)" />
             </pattern>
-            <clipPath id="heroBlobClip" clipPathUnits="userSpaceOnUse">
-              <path class="hero-blob-shape" d="M 320 72 C 453 48 561 151 556 286 C 551 420 466 554 329 556 C 191 558 78 459 82 324 C 86 189 187 96 320 72 Z" />
-            </clipPath>
           </defs>
           <path class="hero-blob-shape" d="M 320 72 C 453 48 561 151 556 286 C 551 420 466 554 329 556 C 191 558 78 459 82 324 C 86 189 187 96 320 72 Z" fill="url(#heroBlobGlass)" />
-          <g clip-path="url(#heroBlobClip)">
-            <rect width="640" height="640" fill="url(#heroBlobTexture)" opacity=".3" />
-            <rect width="640" height="640" fill="url(#heroBlobMetal)" opacity=".56" />
-            <ellipse cx="320" cy="145" rx="145" ry="46" fill="url(#heroBlobSheen)" />
-            <path d="M 176 225 C 236 174 341 160 433 194" fill="none" stroke="#FFFFFF" stroke-opacity=".56" stroke-width="9" stroke-linecap="round" />
-            <path d="M 176 225 C 236 174 341 160 433 194" fill="none" stroke="#FFFFFF" stroke-opacity=".88" stroke-width="2" stroke-linecap="round" />
-          </g>
+          <path class="hero-blob-shape" d="M 320 72 C 453 48 561 151 556 286 C 551 420 466 554 329 556 C 191 558 78 459 82 324 C 86 189 187 96 320 72 Z" fill="url(#heroBlobTexture)" />
         </svg>
         <div class="relative z-10 w-full flex flex-col items-center gap-5">
           <div class="min-w-0 w-full">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full panel font-mono text-[11px] text-[#D1B8FF] mb-3.5">
-              <span class="w-2 h-2 rounded-full bg-[#9D71E8]"></span>
-              76 LIVE UI ElEMENTS &middot; MOTION &amp; VISUAL DESIGN ATLAS
-            </div>
-            <h1 class="font-display font-extrabold text-7xl sm:text-9xl lg:text-[11rem] tracking-tight leading-[0.9]" style="color:var(--ink-heading)">
-              <span class="hero-title-word t-glitch" data-text="SLAYER">SLAYER</span> <span class="font-serif italic font-normal text-[#9D71E8] text-[0.58em]">UI</span>
+            <h1 class="hero-title-heading font-display font-extrabold text-7xl sm:text-9xl lg:text-[11rem] tracking-tight leading-[0.9]" style="color:var(--ink-heading)">
+              <span class="hero-title-word">SLAYER</span> <span class="font-serif italic font-normal text-[#9D71E8] text-[0.58em]">UI</span>
             </h1>
             <p class="text-[var(--ink-muted)] text-sm sm:text-base mt-4 mx-auto max-w-2xl leading-relaxed">
               Web Motion, Effects &amp; Visual Design Atlas. Explore interactive motion, cursor physics, and design system components.

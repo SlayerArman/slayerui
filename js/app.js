@@ -173,7 +173,7 @@ window.addEventListener('DOMContentLoaded', () => {
     { id:'41', sec:'sec-04', name:'Spotlight Sibling Dimming Grid', badge:'Hover', tags:'hover',
       stage:`<div class="spot-g grid grid-cols-2 gap-2 w-full max-w-[230px]"><div class="spot-c p-2.5 rounded-lg panel font-mono text-xs cursor-pointer">01. Void</div><div class="spot-c p-2.5 rounded-lg panel font-mono text-xs cursor-pointer">02. Violet</div><div class="spot-c p-2.5 rounded-lg panel font-mono text-xs cursor-pointer">03. Iris</div><div class="spot-c p-2.5 rounded-lg panel font-mono text-xs cursor-pointer">04. Orchid</div></div>`,
       code:`.spot-g:hover .spot-c:not(:hover) { opacity:.35; filter:blur(1px); transform:scale(.97); }` },
-    { id:'42', sec:'sec-04', name:'Border Glow Tracking Bento', badge:'Move', tags:'move',
+    { id:'42', sec:'sec-04', name:'Border Glow Tracking Bento', badge:'Move', tags:'move bento',
       stage:`<div id="g42" class="grid grid-cols-2 gap-2 w-full max-w-[240px]"><div class="bglow-c h-14"><div class="bglow-in p-2 font-mono text-[10px] text-[#D1B8FF]">A // Grid</div></div><div class="bglow-c h-14"><div class="bglow-in p-2 font-mono text-[10px] text-[#9D71E8]">B // Edge</div></div><div class="bglow-c h-14"><div class="bglow-in p-2 font-mono text-[10px] text-[#9D71E8]">C // Node</div></div><div class="bglow-c h-14"><div class="bglow-in p-2 font-mono text-[10px] text-[#D1B8FF]">D // Core</div></div></div>`,
       code:`card.style.setProperty('--bx', e.clientX - r.left + 'px');` },
     { id:'43', sec:'sec-04', name:'Clip-Path Curtain Reveal', badge:'Hover', tags:'hover',
@@ -234,7 +234,7 @@ window.addEventListener('DOMContentLoaded', () => {
       code:`wrap.style.width = open ? '210px' : '40px';` },
 
     // ==================== SECTION 06 (61–68) ====================
-    { id:'61', sec:'sec-06', name:'Interactive Bento Grid Layout', badge:'Hover', tags:'hover ui',
+    { id:'61', sec:'sec-06', name:'Interactive Bento Grid Layout', badge:'Hover', tags:'hover ui bento',
       stage:`<div class="grid grid-cols-3 grid-rows-2 gap-1.5 w-full max-w-[240px] h-28"><div class="col-span-2 row-span-1 rounded-lg panel p-2 hover:bg-[#6A2FC8]/35 transition font-mono text-[10px]">Hero Tile</div><div class="col-span-1 row-span-2 rounded-lg bg-[#6A2FC8]/30 border border-[#9D71E8]/40 p-2 hover:scale-[1.03] transition font-mono text-[10px]">Tall</div><div class="rounded-lg panel p-2 hover:bg-[#6A2FC8]/35 transition font-mono text-[10px]">A</div><div class="rounded-lg panel p-2 hover:bg-[#6A2FC8]/35 transition font-mono text-[10px]">B</div></div>`,
       code:`/* CSS Grid asymmetric 3x2 bento with hover scale & glow */` },
     { id:'62', sec:'sec-06', name:'Live Typography & Font Pairing Tester', badge:'Click', tags:'click ui',
@@ -286,6 +286,107 @@ window.addEventListener('DOMContentLoaded', () => {
       code:`// HTML5 Canvas connecting drifting #D1B8FF/#9D71E8 nodes to cursor` },
   ];
 
+  const searchMetadata = {
+    '01':'button cta slide wipe fill reveal cover action',
+    '02':'button cta radial circle expand grow zoom round',
+    '03':'button shutter blinds slats curtain reveal',
+    '04':'button conic border gradient spinning rotating ring ambient',
+    '05':'button svg stroke outline trace dash draw path',
+    '06':'button magnetic cursor attract pull follow',
+    '07':'button tactile mechanical press push 3d physical click',
+    '08':'button holographic shimmer sweep shine foil',
+    '09':'button particles sparks burst confetti click',
+    '10':'liquid gooey fluid stretchy elastic sticky blob morph',
+    '11':'icon label swap slide translate motion',
+    '12':'button click ripple wave origin shockwave circle',
+    '13':'liquid glass glossy pill cursor glow sheen',
+    '14':'button submit loading spinner success check morph form',
+    '15':'button split action dropdown deploy menu reveal',
+    '16':'text vertical roll slide duplicate letters',
+    '17':'text matrix scramble cipher decode decrypt random',
+    '18':'text underline center grow line',
+    '19':'text marker highlight sweep background',
+    '20':'metallic text shine orchid shimmer foil',
+    '21':'chromatic glitch rgb split text signal',
+    '22':'kinetic weight tracking stretchy elastic font scale',
+    '23':'hollow stroke outline solid fill text',
+    '24':'staggered letters wave bounce typography',
+    '25':'bracket reveal frame editorial',
+    '26':'blur focus crisp sharpen text',
+    '27':'typewriter typing caret blinking cursor',
+    '28':'wavy svg squiggle underline path',
+    '29':'circular stamp rotate badge seal',
+    '30':'cursor dot ring lag follower trail',
+    '31':'cursor floating pill pointer label tooltip',
+    '32':'cursor spotlight torch flashlight illumination mask',
+    '33':'cursor blend difference invert color mode',
+    '34':'cursor preview card floating follower',
+    '35':'canvas sparkle comet trail particles',
+    '36':'magnetic dots grid cursor physics',
+    '37':'click shockwave ripple burst ring',
+    '38':'card 3d tilt perspective hover depth mouse',
+    '39':'card 3d flip two sided front back rotate',
+    '40':'card holographic prism foil rainbow',
+    '41':'card grid spotlight sibling dim fade',
+    '42':'border glow tracking bento card cursor pointer light',
+    '43':'image clip path curtain reveal wipe',
+    '44':'image zoom pan ken burns photo duotone',
+    '45':'slider comparison before after drag range',
+    '46':'card stack deck fan carousel pile',
+    '47':'accordion expand collapse panel',
+    '48':'checkbox toggle spring stretchy elastic bounce morph control',
+    '49':'tabs segmented sliding pill selection navigation',
+    '50':'style switcher aesthetics theme colors palette preset',
+    '51':'macos dock magnifying zoom icons cursor',
+    '52':'command palette keyboard shortcut command search actions',
+    '53':'floating label focus beam input field form',
+    '54':'toast notification stack alert message',
+    '55':'skeleton shimmer loading placeholder hydrate',
+    '56':'multi step progress stepper indicator',
+    '57':'radial floating action popover menu button',
+    '58':'tag pills chips interactive labels selection',
+    '59':'star rating burst reviews favorite feedback',
+    '60':'expanding search bar input morph focus',
+    '61':'interactive bento grid layout tiles cards',
+    '62':'typography font pairing tester typeface',
+    '63':'gradient shade lab color picker palette',
+    '64':'elevation ambient glow scale shadow depth layers',
+    '65':'border radius spacing explorer design tokens',
+    '66':'backdrop filter frosted glass blur inspector',
+    '67':'marquee ticker infinite scrolling text loop',
+    '68':'editorial split pane sticky scroll preview panel',
+    '69':'text opacity scrub reveal scroll',
+    '70':'parallax depth layers scroll mouse',
+    '71':'stagger entrance cascade sequential cards',
+    '72':'page transition route curtain circle wipe',
+    '73':'shared element flip morph layout transition',
+    '74':'aurora mesh gradient drift ambient',
+    '75':'morphing svg blob film grain organic liquid noise',
+    '76':'interactive particle constellation cursor nodes connection network'
+  };
+  const normalizeSearchText = value => String(value)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+  const searchableText = new Map();
+  elements.forEach(element => {
+    const section = sectionsMeta.find(item => item.id === element.sec);
+    const visibleText = element.stage.replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/gi, ' ');
+    const buttonTerms = /<button\b/i.test(element.stage) ? 'button buttons cta control action' : '';
+    searchableText.set(element.id, normalizeSearchText([
+      element.id,
+      element.name,
+      element.badge,
+      element.tags,
+      section ? section.title : '',
+      visibleText,
+      buttonTerms,
+      searchMetadata[element.id]
+    ].join(' ')));
+  });
+
   /* ----------------------------------------------------------------------
      RENDER 7 SECTIONS & 76 ELEMENTS
      ---------------------------------------------------------------------- */
@@ -304,8 +405,10 @@ window.addEventListener('DOMContentLoaded', () => {
         <span class="font-mono text-[11px] text-[var(--ink-muted)]">${sec.sub}</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-        ${items.map(s => `
-          <article class="element-card ${s.span ? 'md:col-span-2 xl:col-span-3' : ''}" data-id="${s.id}" data-name="${s.name}" data-tags="${s.tags}" data-sec="${s.sec}">
+        ${items.map(s => {
+          const searchText = searchableText.get(s.id);
+          return `
+          <article class="element-card ${s.span ? 'md:col-span-2 xl:col-span-3' : ''}" data-id="${s.id}" data-name="${s.name}" data-tags="${s.tags}" data-search="${searchText}" data-sec="${s.sec}">
             <div class="px-4 py-3">
               <h3 class="font-semibold text-[clamp(0.625rem,3.5vw,0.875rem)] whitespace-nowrap">${s.name}</h3>
               <div class="flex items-center justify-between gap-2 mt-2">
@@ -321,31 +424,99 @@ window.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="demo-stage flex items-center justify-center p-4">${s.stage}</div>
           </article>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
     `;
     root.appendChild(secEl);
   });
 
   const parallaxBg = document.getElementById('parallaxBg');
+  const ambientShapeLayer = document.getElementById('ambientShapes');
+  const ambientShapeElements = ['star', 'diamond', 'crystal', 'crown', 'bear', 'crystal', 'star', 'bear', 'diamond', 'crown'].map(shapeName => {
+    const shape = document.createElement('span');
+    const image = document.createElement('img');
+    shape.className = 'ambient-shape-position';
+    image.className = 'ambient-shape';
+    image.src = `assets/particles/${shapeName}.webp`;
+    image.alt = '';
+    image.draggable = false;
+    image.style.setProperty('--float-distance', `${6 + Math.random() * 12}px`);
+    image.style.setProperty('--float-duration', `${4.5 + Math.random() * 4.5}s`);
+    image.style.setProperty('--float-delay', `${-Math.random() * 8}s`);
+    shape.style.top = '0';
+    shape.dataset.baseSize = `${Math.round(44 + Math.random() * 92)}`;
+    shape.dataset.drift = `${0.12 + Math.random() * 0.48}`;
+    shape.dataset.baseRotation = `${Math.random() * 360}`;
+    shape.dataset.rotationSpeed = `${(Math.random() < 0.5 ? -1 : 1) * (0.035 + Math.random() * 0.065)}`;
+    shape.appendChild(image);
+    ambientShapeLayer.appendChild(shape);
+    return shape;
+  });
+  function positionAmbientShapes() {
+    const columns = 5;
+    const rows = Math.ceil(ambientShapeElements.length / columns);
+    const cellWidth = window.innerWidth / columns;
+    const cellHeight = window.innerHeight / rows;
+    ambientShapeElements.forEach((shape, index) => {
+      const size = Math.round(Math.min(Number(shape.dataset.baseSize), cellWidth * 0.82, cellHeight * 0.82));
+      const maxTop = Math.max(0, window.innerHeight - size);
+      const column = index % columns;
+      const row = Math.floor(index / columns);
+      const left = column * cellWidth + Math.random() * Math.max(0, cellWidth - size);
+      const top = row * cellHeight + Math.random() * Math.max(0, cellHeight - size);
+      shape.dataset.size = `${size}`;
+      shape.dataset.baseTop = `${Math.min(maxTop, top)}`;
+      shape.style.width = `${size}px`;
+      shape.style.height = `${size}px`;
+      shape.style.left = `${left}px`;
+    });
+  }
+  positionAmbientShapes();
   const reduceParallaxMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const parallaxFactor = 0.08;
+  const heroBlob = document.querySelector('.hero-blob');
   let parallaxFrame = 0;
+  let maxParallaxScroll = 0;
+  let blobResumeTimer;
   function updateParallaxPosition() {
-    if (reduceParallaxMotion || parallaxFrame) return;
+    if (parallaxFrame) return;
     parallaxFrame = requestAnimationFrame(() => {
       parallaxFrame = 0;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const scrollProgress = Math.min(window.scrollY, maxScroll);
-      parallaxBg.style.setProperty('--parallax-offset', `${-scrollProgress * 0.14}px`);
+      const scrollProgress = reduceParallaxMotion ? 0 : Math.min(window.scrollY, maxParallaxScroll);
+      if (!reduceParallaxMotion) parallaxBg.style.setProperty('--parallax-offset', `${-scrollProgress * parallaxFactor}px`);
+      ambientShapeElements.forEach(shape => {
+        const size = Number(shape.dataset.size);
+        const travelDistance = window.innerHeight + size;
+        const rawTop = Number(shape.dataset.baseTop) - scrollProgress * Number(shape.dataset.drift);
+        const top = ((rawTop + size) % travelDistance + travelDistance) % travelDistance - size;
+        const rotation = (Number(shape.dataset.baseRotation) + scrollProgress * Number(shape.dataset.rotationSpeed)) % 360;
+        shape.style.transform = `translate3d(0, ${top}px, 0) rotate(${rotation}deg)`;
+      });
     });
   }
   function updateParallaxBounds() {
-    const maxScroll = reduceParallaxMotion ? 0 : Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    parallaxBg.style.setProperty('--parallax-range', `${maxScroll * 0.14}px`);
+    maxParallaxScroll = reduceParallaxMotion ? 0 : Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    parallaxBg.style.setProperty('--parallax-range', `${maxParallaxScroll * parallaxFactor}px`);
     updateParallaxPosition();
   }
-  if (!reduceParallaxMotion) window.addEventListener('scroll', updateParallaxPosition, { passive: true });
-  window.addEventListener('resize', updateParallaxBounds);
+  function handleParallaxScroll() {
+    document.body.classList.add('is-scrolling');
+    if (heroBlob) heroBlob.classList.add('is-scrolling');
+    ambientShapeLayer.classList.add('is-scrolling');
+    clearTimeout(blobResumeTimer);
+    blobResumeTimer = setTimeout(() => {
+      document.body.classList.remove('is-scrolling');
+      if (heroBlob) heroBlob.classList.remove('is-scrolling');
+      ambientShapeLayer.classList.remove('is-scrolling');
+    }, 160);
+    updateParallaxPosition();
+  }
+  if (!reduceParallaxMotion) window.addEventListener('scroll', handleParallaxScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    positionAmbientShapes();
+    updateParallaxBounds();
+  });
   new ResizeObserver(updateParallaxBounds).observe(document.body);
   updateParallaxBounds();
 
@@ -358,7 +529,21 @@ window.addEventListener('DOMContentLoaded', () => {
   const allSecs = document.querySelectorAll('.cat-sec');
   const emptySt = document.getElementById('emptyState');
   const shownMeta = document.getElementById('shownMeta');
-  let curF = 'all', curQ = '';
+  let activeFilters = new Set(), curQ = '';
+  const ignoredSearchTerms = new Set([
+    'a', 'an', 'the', 'is', 'of', 'for', 'to', 'with', 'about', 'show', 'find',
+    'me', 'please', 'give', 'want', 'need', 'some', 'something', 'that', 'what',
+    'how', 'can', 'i', 'and', 'or', 'effect', 'effects', 'animation', 'animations',
+    'element', 'elements'
+  ]);
+  function getSearchVariants(term) {
+    const variants = [term];
+    if (term.length > 3 && term.endsWith('ies')) variants.push(`${term.slice(0, -3)}y`);
+    else if (term.length > 3 && term.endsWith('es')) variants.push(term.slice(0, -2));
+    else if (term.length > 3 && term.endsWith('s')) variants.push(term.slice(0, -1));
+    else if (term.length > 2) variants.push(`${term}s`);
+    return variants;
+  }
 
   window.addEventListener('keydown', e => {
     if ((e.key === '/' && document.activeElement.tagName !== 'INPUT') || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
@@ -368,10 +553,16 @@ window.addEventListener('DOMContentLoaded', () => {
 
   function applyFilters() {
     let vis = 0;
+    const queryTerms = normalizeSearchText(curQ).split(' ').filter(term => term && !ignoredSearchTerms.has(term));
     const cnts = { 'sec-01':0,'sec-02':0,'sec-03':0,'sec-04':0,'sec-05':0,'sec-06':0,'sec-07':0 };
     allCards.forEach(c => {
-      const okF = curF === 'all' || c.dataset.tags.includes(curF);
-      const okQ = !curQ || c.dataset.name.toLowerCase().includes(curQ) || c.dataset.tags.includes(curQ) || c.dataset.id.includes(curQ);
+      const tags = c.dataset.tags.split(/\s+/);
+      const searchableTerms = c.dataset.search.split(' ');
+      const okF = activeFilters.size === 0 || tags.some(tag => activeFilters.has(tag));
+      const okQ = queryTerms.every(term => {
+        const variants = getSearchVariants(term);
+        return c.dataset.id.includes(term) || variants.some(variant => searchableTerms.some(searchableTerm => searchableTerm === variant || searchableTerm.startsWith(variant)));
+      });
       const ok = okF && okQ;
       c.classList.toggle('hidden', !ok);
       if (ok) { vis++; cnts[c.dataset.sec]++; }
@@ -385,12 +576,15 @@ window.addEventListener('DOMContentLoaded', () => {
     emptySt.classList.toggle('hidden', vis > 0);
   }
 
-  searchIn.addEventListener('input', e => { curQ = e.target.value.trim().toLowerCase(); applyFilters(); });
+  searchIn.addEventListener('input', e => { curQ = e.target.value.trim(); applyFilters(); });
   fPills.forEach(b => b.addEventListener('click', () => {
-    curF = b.dataset.f;
+    if (b.dataset.f === 'all') activeFilters.clear();
+    else if (activeFilters.has(b.dataset.f)) activeFilters.delete(b.dataset.f);
+    else activeFilters.add(b.dataset.f);
     fPills.forEach(p => {
-      const act = p === b;
+      const act = p.dataset.f === 'all' ? activeFilters.size === 0 : activeFilters.has(p.dataset.f);
       p.className = act ? 'f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[#6A2FC8] text-[#F2E9FF]' : 'f-pill px-2 py-1 rounded-md font-mono text-[11px] bg-[var(--bg-stage)] text-[var(--ink-muted)] border border-[var(--border-hair)]';
+      p.setAttribute('aria-pressed', String(act));
     });
     applyFilters();
   }));
@@ -581,12 +775,18 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // 30. Dot & Ring
   const st30=document.getElementById('st30'), d30=document.getElementById('d30'), r30=document.getElementById('r30'), tg30=document.getElementById('tg30');
-  let mx30=0,my30=0,rx30=0,ry30=0,on30=false;
-  st30.addEventListener('mousemove', e => { const r=st30.getBoundingClientRect(); mx30=e.clientX-r.left; my30=e.clientY-r.top; d30.style.left=mx30+'px'; d30.style.top=my30+'px'; d30.style.opacity=r30.style.opacity='1'; on30=true; });
-  st30.addEventListener('mouseleave', ()=>{ d30.style.opacity=r30.style.opacity='0'; on30=false; });
+  let mx30=0,my30=0,rx30=0,ry30=0,on30=false,frame30=0;
+  function lp30(){
+    frame30=0;
+    if(!on30) return;
+    rx30+=(mx30-rx30)*0.16; ry30+=(my30-ry30)*0.16;
+    r30.style.left=rx30+'px'; r30.style.top=ry30+'px';
+    if(Math.abs(mx30-rx30)+Math.abs(my30-ry30)>.1) frame30=requestAnimationFrame(lp30);
+  }
+  st30.addEventListener('mousemove', e => { const r=st30.getBoundingClientRect(); mx30=e.clientX-r.left; my30=e.clientY-r.top; d30.style.left=mx30+'px'; d30.style.top=my30+'px'; d30.style.opacity=r30.style.opacity='1'; on30=true; if(!frame30) frame30=requestAnimationFrame(lp30); });
+  st30.addEventListener('mouseleave', ()=>{ d30.style.opacity=r30.style.opacity='0'; on30=false; if(frame30) cancelAnimationFrame(frame30); frame30=0; });
   tg30.addEventListener('mouseenter', ()=>{ r30.style.width=r30.style.height='52px'; });
   tg30.addEventListener('mouseleave', ()=>{ r30.style.width=r30.style.height='36px'; });
-  (function lp30(){ if(on30){ rx30+=(mx30-rx30)*0.16; ry30+=(my30-ry30)*0.16; r30.style.left=rx30+'px'; r30.style.top=ry30+'px'; } requestAnimationFrame(lp30); })();
 
   // 31. Pill Pointer
   const st31=document.getElementById('st31'), pl31=document.getElementById('pl31');
@@ -610,10 +810,17 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // 35. Sparkle Canvas
   const st35=document.getElementById('st35'), cv35=document.getElementById('cv35'), cx35=cv35.getContext('2d');
-  let sp35=[]; const cols35=['#6A2FC8','#9D71E8','#D1B8FF','#F2E9FF'];
+  let sp35=[],frame35=0; const cols35=['#6A2FC8','#9D71E8','#D1B8FF','#F2E9FF'];
   function rs35(){ cv35.width=st35.clientWidth; cv35.height=st35.clientHeight; } rs35(); window.addEventListener('resize', rs35);
-  st35.addEventListener('mousemove', e => { const r=st35.getBoundingClientRect(); for(let i=0;i<2;i++) sp35.push({x:e.clientX-r.left,y:e.clientY-r.top,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4,life:1,c:cols35[Math.floor(Math.random()*4)]}); });
-  (function lp35(){ cx35.clearRect(0,0,cv35.width,cv35.height); sp35=sp35.filter(p=>p.life>.02); sp35.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life*=.92;cx35.globalAlpha=p.life;cx35.fillStyle=p.c;cx35.beginPath();cx35.arc(p.x,p.y,2.6*p.life,0,Math.PI*2);cx35.fill();}); cx35.globalAlpha=1; requestAnimationFrame(lp35); })();
+  function lp35(){
+    frame35=0;
+    cx35.clearRect(0,0,cv35.width,cv35.height);
+    sp35=sp35.filter(p=>p.life>.02);
+    sp35.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life*=.92;cx35.globalAlpha=p.life;cx35.fillStyle=p.c;cx35.beginPath();cx35.arc(p.x,p.y,2.6*p.life,0,Math.PI*2);cx35.fill();});
+    cx35.globalAlpha=1;
+    if(sp35.length) frame35=requestAnimationFrame(lp35);
+  }
+  st35.addEventListener('mousemove', e => { const r=st35.getBoundingClientRect(); for(let i=0;i<2;i++) sp35.push({x:e.clientX-r.left,y:e.clientY-r.top,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4,life:1,c:cols35[Math.floor(Math.random()*4)]}); if(!frame35) frame35=requestAnimationFrame(lp35); });
 
   // 36. Magnetic Dot Grid
   const st36=document.getElementById('st36');
@@ -796,12 +1003,14 @@ window.addEventListener('DOMContentLoaded', () => {
   // 76. Particle Constellation
   const st76=document.getElementById('st76'), cv76=document.getElementById('cv76'), cx76=cv76.getContext('2d');
   const pCols76=['#6A2FC8','#9D71E8','#D1B8FF','#F2E9FF'];
-  let nd76=[], ms76={x:-999,y:-999};
+  let nd76=[], ms76={x:-999,y:-999},frame76=0,visible76=false;
   function in76(){ cv76.width=st76.clientWidth; cv76.height=st76.clientHeight; nd76=Array.from({length:44},(_,i)=>({x:Math.random()*cv76.width,y:Math.random()*cv76.height,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,c:pCols76[i%4]})); }
   in76(); window.addEventListener('resize', in76);
   st76.addEventListener('mousemove', e => { const r=st76.getBoundingClientRect(); ms76.x=e.clientX-r.left; ms76.y=e.clientY-r.top; });
   st76.addEventListener('mouseleave', ()=>{ ms76.x=-999; ms76.y=-999; });
-  (function lp76(){
+  function lp76(){
+    frame76=0;
+    if(!visible76) return;
     cx76.clearRect(0,0,cv76.width,cv76.height);
     nd76.forEach((n,i)=>{
       n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>cv76.width) n.vx*=-1; if(n.y<0||n.y>cv76.height) n.vy*=-1;
@@ -809,6 +1018,12 @@ window.addEventListener('DOMContentLoaded', () => {
       for(let j=i+1;j<nd76.length;j++){ const o=nd76[j], d=Math.hypot(n.x-o.x,n.y-o.y); if(d<92){ cx76.strokeStyle=`rgba(209,184,255,${(1-d/92)*.24})`; cx76.lineWidth=.8; cx76.beginPath(); cx76.moveTo(n.x,n.y); cx76.lineTo(o.x,o.y); cx76.stroke(); } }
       const dm=Math.hypot(n.x-ms76.x,n.y-ms76.y); if(dm<120){ cx76.strokeStyle=`rgba(157,113,232,${(1-dm/120)*.7})`; cx76.beginPath(); cx76.moveTo(n.x,n.y); cx76.lineTo(ms76.x,ms76.y); cx76.stroke(); }
     });
-    requestAnimationFrame(lp76);
-  })();
+    frame76=requestAnimationFrame(lp76);
+  }
+  const observer76=new IntersectionObserver(entries=>{
+    visible76=entries.some(entry=>entry.isIntersecting);
+    if(visible76&&!frame76) frame76=requestAnimationFrame(lp76);
+    else if(!visible76&&frame76){ cancelAnimationFrame(frame76); frame76=0; }
+  });
+  observer76.observe(st76);
 });
