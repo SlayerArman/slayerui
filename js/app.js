@@ -19,6 +19,20 @@ window.addEventListener('DOMContentLoaded', () => {
     document.body.removeChild(ta);
   }
 
+  function fitCanvasToStage(canvas, stage, context) {
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    const pixelWidth = Math.round(width * scale);
+    const pixelHeight = Math.round(height * scale);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+    }
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    return { width, height };
+  }
+
   /* ----------------------------------------------------------------------
      BOOKMARKS
      ---------------------------------------------------------------------- */
@@ -203,7 +217,7 @@ window.addEventListener('DOMContentLoaded', () => {
       stage:`<div class="w-full py-3 px-4 flex flex-col items-center gap-4"><div class="flex flex-wrap justify-center gap-1.5"><button data-k="glass" class="s50b px-3 py-1 rounded-full font-mono text-[11px] bg-[#6A2FC8] text-[#F2E9FF]">Glassmorphism</button><button data-k="clay" class="s50b px-3 py-1 rounded-full font-mono text-[11px] panel text-[var(--ink-muted)]">Claymorphism</button><button data-k="neu" class="s50b px-3 py-1 rounded-full font-mono text-[11px] panel text-[var(--ink-muted)]">Neumorphism</button><button data-k="brutal" class="s50b px-3 py-1 rounded-full font-mono text-[11px] panel text-[var(--ink-muted)]">Neo-Brutalism</button><button data-k="liquid" class="s50b px-3 py-1 rounded-full font-mono text-[11px] panel text-[var(--ink-muted)]">Liquid Glass</button><button data-k="swiss" class="s50b px-3 py-1 rounded-full font-mono text-[11px] panel text-[var(--ink-muted)]">Swiss Editorial</button></div><div class="w-full max-w-md h-36 rounded-2xl flex items-center justify-center p-4" style="background:radial-gradient(circle at 25% 30%,rgba(106,47,200,.38),transparent 55%),radial-gradient(circle at 80% 70%,rgba(209,184,255,.22),transparent 55%),#0B0720"><div id="sCard50" class="w-64 p-4 transition-all duration-300"><div class="font-mono text-[10px] uppercase tracking-wider opacity-75">Aesthetic</div><div id="sTitle50" class="font-display font-bold text-xl mt-0.5">Glassmorphism</div><div class="text-xs opacity-80 mt-1">6-shade purple surface physics.</div></div></div></div>`,
       code:`// Dynamically swap Glass, Clay, Neumorphic, Neo-Brutal, Liquid Glass & Swiss classes` },
     { id:'51', sec:'sec-05', name:'macOS Magnifying Dock', badge:'Move', tags:'move ui', span:true,
-      stage:`<div class="w-full h-32 flex items-end justify-center pb-4"><div id="dk51" class="flex items-end gap-2.5 px-4 py-2 rounded-2xl panel shadow-lg"><div class="di51 w-10 h-10 rounded-xl bg-[#25134D] border border-[#D1B8FF]/30 text-[#F2E9FF] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">✦</div><div class="di51 w-10 h-10 rounded-xl bg-[#6A2FC8] text-[#F2E9FF] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">⌘</div><div class="di51 w-10 h-10 rounded-xl bg-[#9D71E8] text-[#0B0720] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">◈</div><div class="di51 w-10 h-10 rounded-xl bg-[#D1B8FF] text-[#0B0720] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">⚡</div><div class="di51 w-10 h-10 rounded-xl bg-[#F2E9FF] text-[#0B0720] flex items-center justify-center text-sm cursor-pointer transition-transform duration-100 origin-bottom">◉</div></div></div>`,
+      stage:`<div class="dock-demo"><div class="dock-hint">HOVER TO MAGNIFY</div><nav id="dk51" class="dock-shell" aria-label="Interactive app dock"><button type="button" class="di51" aria-label="Finder" style="--dock-a:#2486D8;--dock-b:#79D7FF"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="finderFace51" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#A7E9FF"/><stop offset="1" stop-color="#5AB6F2"/></linearGradient><clipPath id="finderClip51"><rect x="4" y="4" width="24" height="24" rx="7"/></clipPath></defs><g clip-path="url(#finderClip51)"><rect x="4" y="4" width="24" height="24" fill="url(#finderFace51)"/><path d="M16 4v24" stroke="#EAF9FF" stroke-width="1.4" opacity=".8"/><path d="M17 4h11v24H17z" fill="#2784CF" opacity=".52"/><path d="M10 13.2h2.1m7.8 0H22" stroke="#123D69" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 18.2c3.4 3.4 9.6 3.4 13 0" fill="none" stroke="#123D69" stroke-width="1.5" stroke-linecap="round"/></g><rect x="4.7" y="4.7" width="22.6" height="22.6" rx="6.3" fill="none" stroke="#EAF9FF" stroke-width="1.4"/></svg><span class="dock-label">Finder</span><span class="dock-indicator"></span></button><button type="button" class="di51" aria-label="Launchpad" style="--dock-a:#7544D6;--dock-b:#B78CFF"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="7" height="7" rx="2" fill="currentColor"/><rect x="18" y="7" width="7" height="7" rx="2" fill="currentColor"/><rect x="7" y="18" width="7" height="7" rx="2" fill="currentColor"/><rect x="18" y="18" width="7" height="7" rx="2" fill="currentColor"/></svg><span class="dock-label">Launchpad</span><span class="dock-indicator"></span></button><button type="button" class="di51" aria-label="Safari" style="--dock-a:#1676C4;--dock-b:#55C8E8"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20.5 11.5-3 7-6 2 3-7z" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="#F2E9FF"/></svg><span class="dock-label">Safari</span><span class="dock-indicator"></span></button><button type="button" class="di51" aria-label="Mail" style="--dock-a:#D78C31;--dock-b:#FFD477"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5.5" y="8" width="21" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7 10 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dock-label">Mail</span><span class="dock-indicator"></span></button><button type="button" class="di51" aria-label="Settings" style="--dock-a:#E6E9F2;--dock-b:#AAB4C8"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13.5 5h5l.8 3.2 2.1 1.2 3-.8 2.5 4.3-2.2 2.4v2.4l2.2 2.4-2.5 4.3-3-.8-2.1 1.2-.8 3.2h-5l-.8-3.2-2.1-1.2-3 .8-2.5-4.3 2.2-2.4v-2.4l-2.2-2.4 2.5-4.3 3 .8 2.1-1.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="dock-label">Settings</span><span class="dock-indicator"></span></button></nav></div>`,
       code:`const scale = dist < 105 ? 1 + 0.6 * Math.cos((dist/105)*(Math.PI/2)) : 1;` },
     { id:'52', sec:'sec-05', name:'Mini Command Palette', badge:'Interactive', tags:'ui click',
       stage:`<div class="w-full max-w-[240px] rounded-xl panel overflow-hidden"><div class="px-3 py-1.5 border-b border-[var(--border-hair)] flex items-center gap-2"><span class="font-mono text-[10px] text-[#9D71E8]">⌘K</span><input id="cm52" type="text" placeholder="Filter actions..." class="w-full bg-transparent text-xs focus:outline-none"/></div><div class="p-1 text-xs space-y-0.5"><div class="ci52 px-2 py-1 rounded hover:bg-[#6A2FC8]/35 flex justify-between cursor-pointer"><span>New Element</span><span class="font-mono text-[10px] text-[var(--ink-muted)]">⌘N</span></div><div class="ci52 px-2 py-1 rounded hover:bg-[#6A2FC8]/35 flex justify-between cursor-pointer"><span>Copy Palette</span><span class="font-mono text-[10px] text-[var(--ink-muted)]">⌘C</span></div><div class="ci52 px-2 py-1 rounded hover:bg-[#6A2FC8]/35 flex justify-between cursor-pointer"><span>Easing Studio</span><span class="font-mono text-[10px] text-[var(--ink-muted)]">⌘E</span></div></div></div>`,
@@ -261,7 +275,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // ==================== SECTION 07 (69–76) ====================
     { id:'69', sec:'sec-07', name:'Text Opacity Scrub Reveal', badge:'Scroll', tags:'scroll',
-      stage:`<div class="w-full max-w-[250px] space-y-2"><p id="tx69" class="font-serif italic text-lg leading-snug"></p><input id="sl69" type="range" min="0" max="100" value="45" class="w-full accent-[#9D71E8]"/></div>`,
+      stage:`<div class="w-full max-w-[250px] space-y-2"><p id="tx69" class="font-serif italic text-lg leading-snug"></p><input id="sl69" type="range" min="0" max="100" value="45" aria-label="Scroll or drag to reveal text" class="w-full accent-[#9D71E8]"/></div>`,
       code:`words.forEach((w,i) => w.style.opacity = pct >= i/words.length ? 1 : 0.2);` },
     { id:'70', sec:'sec-07', name:'Multi-Layer Parallax Depth Stage', badge:'Move', tags:'move scroll',
       stage:`<div id="st70" class="w-full h-40 relative overflow-hidden rounded-lg bg-[#0B0720] border border-[var(--border-hair)]"><div id="p70a" class="absolute right-8 top-4 w-9 h-9 rounded-full bg-[#F2E9FF] shadow-[0_0_20px_#D1B8FF] transition-transform duration-100"></div><svg id="p70b" class="absolute bottom-0 w-[115%] -left-[7%] h-24 transition-transform duration-100" viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 100 L70 30 L160 72 L240 22 L300 100 Z" fill="#6A2FC8" opacity="0.75"/></svg><svg id="p70c" class="absolute bottom-0 w-[120%] -left-[10%] h-16 transition-transform duration-100" viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M0 80 L95 22 L195 58 L300 18 L300 80 Z" fill="#25134D"/></svg></div>`,
@@ -276,7 +290,7 @@ window.addEventListener('DOMContentLoaded', () => {
       stage:`<div class="w-full h-40 p-3 flex items-center justify-start"><div id="fl73" class="w-24 h-16 rounded-xl bg-gradient-to-br from-[#6A2FC8] to-[#9D71E8] text-[#F2E9FF] p-2.5 cursor-pointer flex flex-col justify-between shadow-lg"><span class="font-mono text-[9px]">CLICK</span><span class="font-display font-bold text-sm">Hero</span></div></div>`,
       code:`// FLIP: measure first -> toggle size -> measure last -> animate inverse` },
     { id:'74', sec:'sec-07', name:'Aurora Mesh Gradient Drift', badge:'Ambient', tags:'ambient',
-      stage:`<div class="w-full h-44 relative flex items-center justify-center overflow-hidden bg-[#0B0720]"><div class="au-a absolute -top-10 -left-10 w-48 h-48 rounded-full bg-[#6A2FC8]/55 blur-3xl"></div><div class="au-b absolute -bottom-10 -right-10 w-48 h-48 rounded-full bg-[#9D71E8]/45 blur-3xl"></div><div class="absolute w-32 h-32 rounded-full bg-[#D1B8FF]/25 blur-2xl"></div><span class="relative z-10 font-mono text-xs tracking-widest text-[#F2E9FF]">AURORA_MESH</span></div>`,
+      stage:`<div class="w-full h-44 relative flex items-center justify-center overflow-hidden bg-[#0B0720]"><div class="au-a absolute -top-10 -left-10 w-48 h-48 rounded-full"></div><div class="au-b absolute -bottom-10 -right-10 w-48 h-48 rounded-full"></div><div class="au-core absolute w-32 h-32 rounded-full bg-[#D1B8FF]/25"></div><span class="relative z-10 font-mono text-xs tracking-widest text-[#F2E9FF]">AURORA_MESH</span></div>`,
       code:`@keyframes au-1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(18%,-14%) scale(1.18)} }` },
     { id:'75', sec:'sec-07', name:'Morphing SVG Blob + Film Grain', badge:'Ambient', tags:'ambient click',
       stage:`<div class="w-full h-44 relative flex flex-col items-center justify-center gap-2"><div class="blob-org w-24 h-24 bg-gradient-to-tr from-[#25134D] via-[#6A2FC8] to-[#D1B8FF] shadow-xl"></div><div id="gr75" class="grain-ov absolute inset-0 pointer-events-none"></div><button id="b75" class="relative z-10 px-2.5 py-0.5 rounded panel font-mono text-[10px] text-[#D1B8FF]">Toggle Grain</button></div>`,
@@ -346,7 +360,7 @@ window.addEventListener('DOMContentLoaded', () => {
     '57':'radial floating action popover menu button',
     '58':'tag pills chips interactive labels selection',
     '59':'star rating burst reviews favorite feedback',
-    '60':'expanding search bar input morph focus',
+    '60':'expanding morphing search bar input morph focus capsule',
     '61':'interactive bento grid layout tiles cards',
     '62':'typography font pairing tester typeface',
     '63':'gradient shade lab color picker palette',
@@ -525,8 +539,24 @@ window.addEventListener('DOMContentLoaded', () => {
      ---------------------------------------------------------------------- */
   const searchIn = document.getElementById('searchInput');
   const fPills = document.querySelectorAll('.f-pill');
+  fPills.forEach(pill => {
+    pill.setAttribute('aria-pressed', String(pill.dataset.f === 'all'));
+    pill.addEventListener('pointermove', event => {
+      const bounds = pill.getBoundingClientRect();
+      pill.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`);
+      pill.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`);
+    });
+    pill.addEventListener('pointerleave', () => {
+      pill.style.removeProperty('--glow-x');
+      pill.style.removeProperty('--glow-y');
+    });
+  });
   const allCards = document.querySelectorAll('.element-card');
   const allSecs = document.querySelectorAll('.cat-sec');
+  const cardVisibilityObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting));
+  }, { rootMargin: '200px 0px' });
+  allCards.forEach(card => cardVisibilityObserver.observe(card));
   const emptySt = document.getElementById('emptyState');
   const shownMeta = document.getElementById('shownMeta');
   let activeFilters = new Set(), curQ = '';
@@ -638,7 +668,7 @@ window.addEventListener('DOMContentLoaded', () => {
     desktopMenuBtn.title = open ? 'Close sidebar' : 'Open sidebar';
   }
   setSb(false);
-  setDesktopSb(true);
+  setDesktopSb(false);
   mobMenuBtn.addEventListener('click', () => setSb(true));
   closeSbBtn.addEventListener('click', () => setSb(false));
   desktopMenuBtn.addEventListener('click', () => setDesktopSb(document.body.classList.contains('sidebar-collapsed')));
@@ -811,10 +841,14 @@ window.addEventListener('DOMContentLoaded', () => {
   // 35. Sparkle Canvas
   const st35=document.getElementById('st35'), cv35=document.getElementById('cv35'), cx35=cv35.getContext('2d');
   let sp35=[],frame35=0; const cols35=['#6A2FC8','#9D71E8','#D1B8FF','#F2E9FF'];
-  function rs35(){ cv35.width=st35.clientWidth; cv35.height=st35.clientHeight; } rs35(); window.addEventListener('resize', rs35);
+  let width35=0,height35=0;
+  function rs35(){ ({width:width35,height:height35}=fitCanvasToStage(cv35,st35,cx35)); }
+  const resizeObserver35=new ResizeObserver(rs35);
+  resizeObserver35.observe(st35);
+  window.addEventListener('resize', rs35);
   function lp35(){
     frame35=0;
-    cx35.clearRect(0,0,cv35.width,cv35.height);
+    cx35.clearRect(0,0,width35,height35);
     sp35=sp35.filter(p=>p.life>.02);
     sp35.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life*=.92;cx35.globalAlpha=p.life;cx35.fillStyle=p.c;cx35.beginPath();cx35.arc(p.x,p.y,2.6*p.life,0,Math.PI*2);cx35.fill();});
     cx35.globalAlpha=1;
@@ -825,10 +859,20 @@ window.addEventListener('DOMContentLoaded', () => {
   // 36. Magnetic Dot Grid
   const st36=document.getElementById('st36');
   for(let i=0;i<28;i++){ const d=document.createElement('div'); d.className='w-2 h-2 rounded-full bg-[#D1B8FF]/35 transition-transform duration-100'; st36.appendChild(d); }
+  let dotCenters36=[];
+  function cacheDotCenters36(){
+    const r=st36.getBoundingClientRect();
+    dotCenters36=[...st36.children].map(d=>{
+      const bounds=d.getBoundingClientRect();
+      return {element:d,x:bounds.left-r.left+bounds.width/2,y:bounds.top-r.top+bounds.height/2};
+    });
+  }
+  st36.addEventListener('mouseenter', cacheDotCenters36);
   st36.addEventListener('mousemove', e => {
-    [...st36.children].forEach(d => {
-      const r=d.getBoundingClientRect(), dx=e.clientX-(r.left+4), dy=e.clientY-(r.top+4), dist=Math.hypot(dx,dy);
-      if(dist<75){ d.style.transform=`translate(${dx*.22}px,${dy*.22}px) scale(1.4)`; d.style.background='#9D71E8'; }
+    const r=st36.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    dotCenters36.forEach(({element:d,x:dotX,y:dotY}) => {
+      const dx=x-dotX, dy=y-dotY, distSquared=dx*dx+dy*dy;
+      if(distSquared<75*75){ d.style.transform=`translate(${dx*.22}px,${dy*.22}px) scale(1.4)`; d.style.background='#9D71E8'; }
       else { d.style.transform=''; d.style.background=''; }
     });
   });
@@ -895,8 +939,47 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // 51. macOS Dock
   const dk51=document.getElementById('dk51'), di51=dk51.querySelectorAll('.di51');
-  dk51.addEventListener('mousemove', e => di51.forEach(ic => { const r=ic.getBoundingClientRect(), d=Math.abs(e.clientX-(r.left+r.width/2)); ic.style.transform=`scale(${d<105?1+.6*Math.cos((d/105)*(Math.PI/2)):1})`; }));
-  dk51.addEventListener('mouseleave', ()=> di51.forEach(ic => ic.style.transform='scale(1)'));
+  let dockX51=null, dockFrame51=0, dockCenters51=[];
+  function measureDock51(){
+    const bounds=dk51.getBoundingClientRect();
+    dockCenters51=[...di51].map(icon=>{
+      const rect=icon.getBoundingClientRect();
+      return rect.left-bounds.left+rect.width/2;
+    });
+  }
+  function animateDock51(){
+    dockFrame51=0;
+    if(dockX51===null){ di51.forEach(icon=>icon.style.transform=''); return; }
+    const bounds=dk51.getBoundingClientRect();
+    const x=dockX51-bounds.left;
+    di51.forEach((icon,index)=>{
+      const distance=Math.abs(x-dockCenters51[index]);
+      const influence=Math.max(0,1-distance/112);
+      const scale=1+0.62*Math.sin(influence*Math.PI/2);
+      icon.style.transform=`translateY(${-influence*9}px) scale(${scale})`;
+    });
+  }
+  function scheduleDock51(){
+    if(!dockFrame51) dockFrame51=requestAnimationFrame(animateDock51);
+  }
+  dk51.addEventListener('pointerenter', e=>{
+    measureDock51();
+    dockX51=e.clientX;
+    scheduleDock51();
+  });
+  dk51.addEventListener('pointermove', e=>{
+    dockX51=e.clientX;
+    scheduleDock51();
+  });
+  dk51.addEventListener('pointerleave', ()=>{
+    dockX51=null;
+    if(!dockFrame51) dockFrame51=requestAnimationFrame(animateDock51);
+  });
+  dk51.addEventListener('focusin', measureDock51);
+  dk51.addEventListener('focusout', ()=>{
+    if(dockX51===null) di51.forEach(icon=>icon.style.transform='');
+  });
+  new ResizeObserver(measureDock51).observe(dk51);
 
   // 52. Command Palette
   document.getElementById('cm52').addEventListener('input', e => { const q=e.target.value.toLowerCase(); document.querySelectorAll('.ci52').forEach(i => i.classList.toggle('hidden', !i.textContent.toLowerCase().includes(q))); });
@@ -973,6 +1056,23 @@ window.addEventListener('DOMContentLoaded', () => {
   tx69.innerHTML=w69.map(w=>`<span class="transition-opacity duration-150 opacity-20">${w} </span>`).join('');
   function u69(){ const p=sl69.value/100; [...tx69.children].forEach((s,i)=> s.style.opacity=p>=i/w69.length?'1':'0.2'); }
   sl69.addEventListener('input', u69); u69();
+  let revealVisible69=false, revealFrame69=0;
+  function syncScrollReveal69(){
+    revealFrame69=0;
+    if(!revealVisible69) return;
+    const bounds=tx69.parentElement.getBoundingClientRect();
+    const progress=Math.max(0,Math.min(1,(window.innerHeight-bounds.top)/(window.innerHeight+bounds.height)));
+    const value=String(Math.round(progress*100));
+    if(sl69.value!==value){ sl69.value=value; u69(); }
+  }
+  const revealObserver69=new IntersectionObserver(entries=>{
+    revealVisible69=entries.some(entry=>entry.isIntersecting);
+    if(revealVisible69) syncScrollReveal69();
+  });
+  revealObserver69.observe(tx69.parentElement);
+  window.addEventListener('scroll',()=>{
+    if(revealVisible69&&!revealFrame69) revealFrame69=requestAnimationFrame(syncScrollReveal69);
+  },{passive:true});
 
   // 70. Parallax
   const st70=document.getElementById('st70');
@@ -1003,26 +1103,36 @@ window.addEventListener('DOMContentLoaded', () => {
   // 76. Particle Constellation
   const st76=document.getElementById('st76'), cv76=document.getElementById('cv76'), cx76=cv76.getContext('2d');
   const pCols76=['#6A2FC8','#9D71E8','#D1B8FF','#F2E9FF'];
-  let nd76=[], ms76={x:-999,y:-999},frame76=0,visible76=false;
-  function in76(){ cv76.width=st76.clientWidth; cv76.height=st76.clientHeight; nd76=Array.from({length:44},(_,i)=>({x:Math.random()*cv76.width,y:Math.random()*cv76.height,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,c:pCols76[i%4]})); }
-  in76(); window.addEventListener('resize', in76);
+  let nd76=[], ms76={x:-999,y:-999},frame76=0,visible76=false,width76=0,height76=0;
+  function in76(){
+    ({width:width76,height:height76}=fitCanvasToStage(cv76,st76,cx76));
+    nd76=width76&&height76?Array.from({length:44},(_,i)=>({x:Math.random()*width76,y:Math.random()*height76,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,c:pCols76[i%4]})):[];
+    if(visible76&&width76&&height76&&!frame76) frame76=requestAnimationFrame(lp76);
+  }
+  const resizeObserver76=new ResizeObserver(in76);
+  resizeObserver76.observe(st76);
+  window.addEventListener('resize',in76);
   st76.addEventListener('mousemove', e => { const r=st76.getBoundingClientRect(); ms76.x=e.clientX-r.left; ms76.y=e.clientY-r.top; });
   st76.addEventListener('mouseleave', ()=>{ ms76.x=-999; ms76.y=-999; });
   function lp76(){
     frame76=0;
-    if(!visible76) return;
-    cx76.clearRect(0,0,cv76.width,cv76.height);
+    if(!visible76||!width76||!height76) return;
+    cx76.clearRect(0,0,width76,height76);
     nd76.forEach((n,i)=>{
-      n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>cv76.width) n.vx*=-1; if(n.y<0||n.y>cv76.height) n.vy*=-1;
+      n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>width76) n.vx*=-1; if(n.y<0||n.y>height76) n.vy*=-1;
       cx76.fillStyle=n.c; cx76.beginPath(); cx76.arc(n.x,n.y,2.2,0,Math.PI*2); cx76.fill();
-      for(let j=i+1;j<nd76.length;j++){ const o=nd76[j], d=Math.hypot(n.x-o.x,n.y-o.y); if(d<92){ cx76.strokeStyle=`rgba(209,184,255,${(1-d/92)*.24})`; cx76.lineWidth=.8; cx76.beginPath(); cx76.moveTo(n.x,n.y); cx76.lineTo(o.x,o.y); cx76.stroke(); } }
-      const dm=Math.hypot(n.x-ms76.x,n.y-ms76.y); if(dm<120){ cx76.strokeStyle=`rgba(157,113,232,${(1-dm/120)*.7})`; cx76.beginPath(); cx76.moveTo(n.x,n.y); cx76.lineTo(ms76.x,ms76.y); cx76.stroke(); }
+      for(let j=i+1;j<nd76.length;j++){
+        const o=nd76[j], dx=n.x-o.x, dy=n.y-o.y, distanceSquared=dx*dx+dy*dy;
+        if(distanceSquared<92*92){ const d=Math.sqrt(distanceSquared); cx76.strokeStyle=`rgba(209,184,255,${(1-d/92)*.24})`; cx76.lineWidth=.8; cx76.beginPath(); cx76.moveTo(n.x,n.y); cx76.lineTo(o.x,o.y); cx76.stroke(); }
+      }
+      const dx=n.x-ms76.x, dy=n.y-ms76.y, distanceSquared=dx*dx+dy*dy;
+      if(distanceSquared<120*120){ const dm=Math.sqrt(distanceSquared); cx76.strokeStyle=`rgba(157,113,232,${(1-dm/120)*.7})`; cx76.beginPath(); cx76.moveTo(n.x,n.y); cx76.lineTo(ms76.x,ms76.y); cx76.stroke(); }
     });
     frame76=requestAnimationFrame(lp76);
   }
   const observer76=new IntersectionObserver(entries=>{
     visible76=entries.some(entry=>entry.isIntersecting);
-    if(visible76&&!frame76) frame76=requestAnimationFrame(lp76);
+    if(visible76&&width76&&height76&&!frame76) frame76=requestAnimationFrame(lp76);
     else if(!visible76&&frame76){ cancelAnimationFrame(frame76); frame76=0; }
   });
   observer76.observe(st76);

@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 
 </head>
-<body>
+<body class="sidebar-collapsed">
 
   <!-- Hidden SVG Filter for element 10 (Liquid Gooey Morph) -->
   <svg class="hidden" aria-hidden="true">
@@ -70,7 +70,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          <button id="desktopMenuBtn" type="button" aria-label="Close sidebar" aria-expanded="true" title="Close sidebar" class="hidden lg:flex w-8 h-8 items-center justify-center rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)] hover:border-[#9D71E8] text-[var(--ink-primary)] transition-colors">
+          <button id="desktopMenuBtn" type="button" aria-label="Open sidebar" aria-expanded="false" title="Open sidebar" class="hidden lg:flex w-8 h-8 items-center justify-center rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)] hover:border-[#9D71E8] text-[var(--ink-primary)] transition-colors">
             <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <line class="menu-line-top" x1="4" y1="6" x2="20" y2="6"/><line class="menu-line-middle" x1="4" y1="12" x2="20" y2="12"/><line class="menu-line-bottom" x1="4" y1="18" x2="20" y2="18"/>
             </svg>
@@ -80,10 +80,10 @@
       </div>
 
       <!-- Search Input (Shortcut / or Cmd+K) -->
-      <div class="relative mb-4">
+      <div id="searchControl" class="search-control relative mb-4">
         <svg class="w-3.5 h-3.5 text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="searchInput" type="text" placeholder="Search by name, animation, or keyword..."
-          class="w-full bg-[var(--bg-stage)] border border-[var(--border-hair)] rounded-lg pl-8 pr-9 py-2 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[#9D71E8] transition" />
+          aria-label="Search UI elements" class="w-full bg-[var(--bg-stage)] border border-[var(--border-hair)] rounded-full pl-8 pr-9 py-2 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none transition" />
         <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-[var(--ink-muted)] px-1 rounded border border-[var(--border-hair)]">/</kbd>
       </div>
 
@@ -114,15 +114,17 @@
           <a href="#sec-06" data-sec="sec-06" class="toc-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-stage)] transition"><span>06 Design Systems</span><span class="font-mono text-[10px]" data-sc="sec-06">8</span></a>
           <a href="#sec-07" data-sec="sec-07" class="toc-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-stage)] transition"><span>07 Scroll &amp; Ambient</span><span class="font-mono text-[10px]" data-sc="sec-07">8</span></a>
         </nav>
+        <div class="studio-segment mt-5 pt-4 border-t border-[var(--border-hair)]">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)] mb-2">Studio</div>
+          <button id="openEasingBtn" class="studio-tool w-full px-2.5 py-2 rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)] hover:border-[#9D71E8] font-mono text-[11px] transition flex items-center gap-2">
+            <span class="text-[#D1B8FF]" aria-hidden="true">∿</span>
+            <span>Easing Curve Studio</span>
+          </button>
+        </div>
       </div>
 
       <!-- Sidebar Utility Buttons -->
       <div class="pt-4 mt-4 border-t border-[var(--border-hair)] space-y-2">
-        <div>
-          <button id="openEasingBtn" class="w-full px-2.5 py-2 rounded-lg bg-[var(--bg-stage)] border border-[var(--border-hair)] hover:border-[#9D71E8] font-mono text-[11px] transition">
-            ∿ Easing
-          </button>
-        </div>
         <button id="openShortlistBtn" class="w-full px-3 py-2 rounded-lg bg-[#6A2FC8] hover:bg-[#9D71E8] text-[#F2E9FF] font-mono text-xs font-medium transition flex items-center justify-between">
           <span>★ Favourites</span>
           <span class="saved-cnt px-1.5 py-0.5 rounded bg-[#0B0720]/35 text-[10px]">0</span>
